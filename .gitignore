@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.local
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.vscode/
+.idea/
+*.log
+Thumbs.db

@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "tweaks": [
+    {
+      "id": "explorer.show-file-extensions",
+      "group": "explorer",
+      "title": "Show file extensions",
+      "summary": "See the real name of every file, including whether it is an .exe, .pdf or .jpg.",
+      "explanation": "Windows hides file extensions by default, so invoice.pdf.exe looks like invoice.pdf. Showing extensions makes it harder for a downloaded file to disguise what it is. This changes only your account and takes effect immediately.",
+      "technical": "Sets HideFileExt to 0 under HKCU Explorer Advanced. 0 shows extensions, 1 hides them.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+            "name": "HideFileExt",
+            "type": "dword",
+            "on": 0,
+            "off": 1,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "explorer.show-hidden-files",
+      "group": "explorer",
+      "title": "Show hidden files",
+      "summary": "Show folders and files that Windows normally keeps out of sight.",
+      "explanation": "Some files are hidden because they are system files, and some are hidden because an app stores its data there. Showing them is useful when you are looking for something specific. Leave this off for everyday use so system files are harder to change by accident.",
+      "technical": "Sets Hidden to 1 under HKCU Explorer Advanced. 1 shows hidden items, 2 hides them.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+            "name": "Hidden",
+            "type": "dword",
+            "on": 1,
+            "off": 2,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "explorer.show-seconds-in-clock",
+      "group": "explorer",
+      "title": "Show seconds in the clock",
+      "summary": "Put seconds on the taskbar clock instead of hours and minutes only.",
+      "explanation": "The taskbar clock can show seconds, which helps when you are timing something. It also makes the clock update every second, so it uses slightly more power. This changes only your account.",
+      "technical": "Sets ShowSecondsInSystemClock to 1 under HKCU Explorer Advanced. 0 restores the minute clock.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+            "name": "ShowSecondsInSystemClock",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "explorer.widgets-button",
+      "group": "explorer",
+      "title": "Widgets button",
+      "summary": "Show or hide the weather and widgets button on the left of the taskbar.",
+      "explanation": "Windows 11 puts a widgets button on the taskbar that opens a panel of news and weather. Hiding it removes the button and the panel from the taskbar without uninstalling anything. This changes only your account.",
+      "technical": "Sets TaskbarDa to 1 under HKCU Explorer Advanced. 0 hides the widgets button.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+            "name": "TaskbarDa",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": true
+    },
+    {
+      "id": "explorer.classic-context-menu",
+      "group": "explorer",
+      "title": "Classic right-click menu",
+      "summary": "Bring back the full Windows 10 menu when you right-click a file or folder.",
+      "explanation": "Windows 11 shortens the right-click menu and hides older commands behind Show more options. Restoring the classic menu puts every command back on the first menu. Explorer restarts to apply it, so open folders close and reopen.",
+      "technical": "Creates HKCU Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 with an empty default value. Turning it off deletes that key. Explorer must restart.",
+      "risk": "restart",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+            "name": "",
+            "type": "string",
+            "on": "",
+            "off": "",
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": true
+          }
+        ]
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "privacy.tailored-experiences",
+      "group": "privacy",
+      "title": "Tailored experiences",
+      "summary": "Let Windows use your diagnostic data to personalise tips, ads and recommendations.",
+      "explanation": "When this is on, Windows uses diagnostic information about your device to tailor tips, advertisements and recommendations. Turning it off does not stop Windows diagnostics; it stops using them for personalisation. This changes only your account.",
+      "technical": "Sets TailoredExperiencesWithDiagnosticDataEnabled under HKCU Privacy. 1 allows tailored experiences, 0 stops personalisation.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+            "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": true
+    },
+    {
+      "id": "privacy.activity-history",
+      "group": "privacy",
+      "title": "Activity history",
+      "summary": "Let Windows keep a local record of the apps and files you open.",
+      "explanation": "Activity history lets Windows remember what you worked on so it can offer to resume later. The record stays on this device unless you send it to your Microsoft account in Settings. Turning this off stops new activity from being stored here.",
+      "technical": "Sets PublishUserActivities under HKCU Privacy. 1 records activity, 0 stops recording on this device.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+            "name": "PublishUserActivities",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": true
+    },
+    {
+      "id": "privacy.advertising-id",
+      "group": "privacy",
+      "title": "Advertising ID",
+      "summary": "Give apps a per-user ID they can use to personalise ads.",
+      "explanation": "Apps can read an advertising ID to build a picture of what you like and show personalised ads. Turning it off resets the ID and stops apps from using it for that purpose. It does not block ads.",
+      "technical": "Sets Enabled under HKCU AdvertisingInfo. 1 allows the advertising ID, 0 turns it off.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+            "name": "Enabled",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": true
+    },
+    {
+      "id": "privacy.lock-screen-tips",
+      "group": "privacy",
+      "title": "Lock screen tips and ads",
+      "summary": "Show tips, fun facts and promotional messages on the lock screen.",
+      "explanation": "Windows can show short tips and occasional promotions over the lock screen picture. Turning this off leaves your picture and sign-in prompt in place and stops the extra text. This changes only your account.",
+      "technical": "Sets RotatingLockScreenOverlayEnabled and SubscribedContent-338387Enabled under HKCU ContentDeliveryManager. 1 shows tips and ads, 0 stops them.",
+      "risk": "safe",
+      "requiresElevation": false,
+      "action": {
+        "kind": "registry",
+        "values": [
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+            "name": "RotatingLockScreenOverlayEnabled",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          },
+          {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+            "name": "SubscribedContent-338387Enabled",
+            "type": "dword",
+            "on": 1,
+            "off": 0,
+            "deleteWhenOff": false,
+            "deleteKeyWhenOff": false
+          }
+        ]
+      },
+      "defaultEnabled": true
+    }
+  ]
+}

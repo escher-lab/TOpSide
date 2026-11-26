@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Windows installers
+    runs-on: windows-latest
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and publish the release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "W1ndOwS ${{ github.ref_name }}"
+          releaseBody: |
+            Windows 11+ installers for W1ndOwS ${{ github.ref_name }}.
+
+            - `*_x64_en-US.msi` for a standard Windows installer.
+            - `*_x64-setup.exe` for the NSIS installer.
+
+            The installers are not code-signed yet. Windows SmartScreen may ask you to confirm the publisher. You can build from source with the steps in the README instead.
+          releaseDraft: true
+          prerelease: false
+          args: --bundles msi,nsis

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w1ndows.local/schemas/tweaks-catalog.schema.json",
+  "title": "W1ndOwS tweak catalog",
+  "description": "Declarative definitions of every setting W1ndOwS can read or change. Both the React interface and the Rust backend load this file; the backend only accepts a tweak id, never a command.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "tweaks"],
+  "properties": {
+    "version": { "const": 1 },
+    "tweaks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/tweak" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+)+$"
+    },
+    "group": {
+      "enum": ["privacy", "startup", "explorer", "power"]
+    },
+    "risk": {
+      "enum": ["safe", "sign-out", "restart", "advanced"]
+    },
+    "tweak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "group",
+        "title",
+        "summary",
+        "explanation",
+        "technical",
+        "risk",
+        "requiresElevation",
+        "defaultEnabled",
+        "action"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "group": { "$ref": "#/$defs/group" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 20, "maxLength": 240 },
+        "explanation": { "type": "string", "minLength": 40 },
+        "technical": { "type": "string", "minLength": 20 },
+        "risk": { "$ref": "#/$defs/risk" },
+        "requiresElevation": { "type": "boolean" },
+        "defaultEnabled": {
+          "type": "boolean",
+          "description": "What Windows does when the value is absent. Used by Restore default and when a value is missing."
+        },
+        "action": { "$ref": "#/$defs/action" }
+      }
+    },
+    "action": { "$ref": "#/$defs/registryAction" },
+    "registryAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "values"],
+      "properties": {
+        "kind": { "const": "registry" },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/registryValue" }
+        }
+      }
+    },
+    "registryValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hive", "path", "name", "type", "on", "off", "deleteWhenOff", "deleteKeyWhenOff"],
+      "properties": {
+        "hive": { "enum": ["HKCU", "HKLM"] },
+        "path": {
+          "type": "string",
+          "pattern": "^[^\\\\]+(\\\\[^\\\\]+)*$"
+        },
+        "name": { "type": "string" },
+        "type": { "enum": ["dword", "string"] },
+        "on": { "type": ["integer", "string"] },
+        "off": { "type": ["integer", "string"] },
+        "deleteWhenOff": { "type": "boolean" },
+        "deleteKeyWhenOff": { "type": "boolean" }
+      }
+    }
+  }
+}

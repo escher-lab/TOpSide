@@ -110,6 +110,18 @@ fn revert_tweak(history_id: u64, state: State<'_, AppState>) -> Result<ApplyResu
     }
 
     let tweak = tweak_or_error(&entry.tweak_id)?;
+
+    let newer_change = {
+        let history = state
+            .history
+            .lock()
+            .map_err(|_| "The local history is unavailable.".to_string())?;
+        history.has_newer_applied(&entry.tweak_id, entry.id)
+    };
+    if newer_change {
+        return Err("Undo the newer change to this setting first.".into());
+    }
+
     registry::restore_changes(tweak, &entry.changes)?;
 
     let marked = {
@@ -121,8 +133,12 @@ fn revert_tweak(history_id: u64, state: State<'_, AppState>) -> Result<ApplyResu
     };
 
     if let Err(error) = marked {
-        let _ = registry::apply_checked(tweak, entry.enabled);
-        return Err(error);
+        return Err(match registry::restore_applied(tweak, &entry.changes) {
+            Ok(()) => format!("{error} The change was put back in place, so nothing is half-done."),
+            Err(reapply) => format!(
+                "{error} The setting could not be put back in place: {reapply} Check it before relying on it."
+            ),
+        });
     }
 
     Ok(ApplyResult {

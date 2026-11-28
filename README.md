@@ -14,12 +14,16 @@ It is a small Tauri application. The interface runs in the WebView2 that ships w
 | **Updates** | Installed apps that `winget` says have a newer version. Read-only. |
 | **History** | Every change made through the app, newest first, with one-click undo. |
 
+## Screenshots
+
+![Controls, with the exact registry value behind a switch](docs/controls.png)
+
 ## Safety
 
 - **No administrator prompt.** The app runs as a standard user and only writes `HKCU` values for the signed-in account. Machine-wide tweaks are refused with an explanation instead of a silent UAC prompt.
 - **No opaque commands.** The frontend never sends a command or a registry path. It sends a tweak id from `catalog/tweaks-catalog.json`; the Rust backend resolves the id and rejects anything else.
 - **A preview before every write.** Applying a change opens a dialog that names the setting and lists the exact before-and-after values.
-- **A way back.** The previous value is written to local history first. Undo restores it and marks the entry as undone.
+- **A way back.** The previous values are captured before the write and saved to local history. If the history cannot be saved, the change is put back. Undo restores the recorded values and marks the entry as undone. When a setting changed more than once, undo the newest change first.
 - **No telemetry, no network calls.** The only network traffic is the update check you start, which runs `winget` locally.
 
 The catalog currently has no `HKLM` tweaks. When one is added, it will require an explicit administrator flow; the policy is in [SECURITY.md](SECURITY.md).
@@ -89,7 +93,16 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). The short version: add one object to `c
 
 ## Privacy
 
-W1ndOwS has no accounts, analytics, or remote logging. History and preferences are stored in the app's local data folder as JSON. Uninstalling the app leaves that folder in place so a reinstall can still show what changed; delete it by hand if you want it gone.
+W1ndOwS has no accounts, analytics, or remote logging. History is stored in the app's local data folder as JSON. Uninstalling the app leaves that folder in place so a reinstall can still show what changed; delete it by hand if you want it gone.
+
+## Known gaps
+
+- **No elevated tweaks yet.** The catalog is `HKCU` only. Machine-wide settings are refused, not applied with a silent UAC prompt.
+- **Startup and Updates are read-only.** W1ndOwS lists what starts and what `winget` can update; it does not disable startup apps or install updates.
+- **No profile export or import.** History can undo changes made here, but a setup cannot yet be copied to another PC as JSON.
+- **No System Restore point.** Undo restores the values W1ndOwS recorded; it is not a substitute for a Windows restore point before a high-impact change.
+- **Installers are unsigned.** SmartScreen may warn. Build from source if you prefer.
+- **The event list is short.** It shows the last few warnings and errors, not a full Event Viewer.
 
 ## License
 

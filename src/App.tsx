@@ -217,7 +217,6 @@ export function App() {
                 </TabsTab>
               ))}
             </TabsList>
-            <span className="spacer" />
             <Field className="detail-field">
               <FieldLabel className="segmented-label">Detail</FieldLabel>
               <SegmentedControl

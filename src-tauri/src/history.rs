@@ -51,6 +51,14 @@ impl History {
         self.entries.iter().find(|entry| entry.id == id).cloned()
     }
 
+    /// True when a later change to the same setting is still applied. Undoing this
+    /// entry first would overwrite that later change without recording it.
+    pub fn has_newer_applied(&self, tweak_id: &str, id: u64) -> bool {
+        self.entries
+            .iter()
+            .any(|entry| entry.tweak_id == tweak_id && !entry.reverted && entry.id > id)
+    }
+
     pub fn record(
         &mut self,
         tweak_id: &str,
@@ -94,7 +102,7 @@ impl History {
                 entry.reverted = false;
             }
             return Err(format!(
-                "The change was put back, but W1ndOwS could not update its undo history: {error}. The change was left in place."
+                "W1ndOwS could not update its undo history: {error}."
             ));
         }
         Ok(updated)
@@ -161,6 +169,30 @@ mod tests {
         let reverted = history.mark_reverted(1).expect("mark reverted");
         assert!(reverted.reverted);
         assert!(history.mark_reverted(1).is_err());
+    }
+
+    #[test]
+    fn an_older_entry_waits_for_a_newer_one_to_be_undone() {
+        let directory = tempfile::tempdir().expect("temporary directory");
+        let mut history = History {
+            entries: Vec::new(),
+            next_id: 1,
+            path: directory.path().join("history.json"),
+        };
+        let first = history
+            .record("explorer.test", "Test tweak", true, Vec::new())
+            .expect("record");
+        assert!(!history.has_newer_applied("explorer.test", first.id));
+
+        let second = history
+            .record("explorer.test", "Test tweak", false, Vec::new())
+            .expect("record");
+        assert!(history.has_newer_applied("explorer.test", first.id));
+        assert!(!history.has_newer_applied("explorer.test", second.id));
+        assert!(!history.has_newer_applied("privacy.other", first.id));
+
+        history.mark_reverted(second.id).expect("mark reverted");
+        assert!(!history.has_newer_applied("explorer.test", first.id));
     }
 
     #[test]

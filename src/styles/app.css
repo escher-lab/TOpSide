@@ -1,5 +1,21 @@
 /* W1ndOwS — app layout on top of Nordic Light. Colours come from tokens.css only. */
 
+/* The window never scrolls; only the pane inside it does. `100vh` inside a WebView can
+ * include the window frame, which leaves a second scrollbar beside the pane's own. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app {
+  height: 100%;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -78,11 +94,8 @@
   flex: 1;
   min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
   border-bottom: 0;
-}
-
-.toolbar .spacer {
-  flex: 1;
 }
 
 .detail-field {

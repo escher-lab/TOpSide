@@ -413,10 +413,39 @@ pub fn restore_changes(tweak: &Tweak, changes: &[PreviewChange]) -> Result<(), S
     Ok(())
 }
 
+/// Writes the `to` side of a recorded change. Used when an undo succeeds but its
+/// history entry cannot be updated, so the registry returns to its pre-undo state.
+pub fn restore_applied(tweak: &Tweak, changes: &[PreviewChange]) -> Result<(), String> {
+    if tweak.needs_elevation() {
+        return Err(
+            "This tweak needs administrator approval for a machine-wide registry key. \
+             Close W1ndOwS, run it as administrator, and try again."
+                .into(),
+        );
+    }
+
+    let mut first_error = None;
+    for spec in tweak.registry_values() {
+        let Some(change) = changes
+            .iter()
+            .find(|change| change.path == spec.path && change.name == spec.name)
+        else {
+            continue;
+        };
+        if let Err(error) = apply_recorded(spec, change) {
+            first_error.get_or_insert(error);
+        }
+    }
+    match first_error {
+        Some(error) => Err(error),
+        None => Ok(()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::catalog::{RegistryData, RegistryHive, RegistryValueType};
+    use crate::catalog::Action;
 
     fn spec(delete_key_when_off: bool) -> RegistryValue {
         RegistryValue {
@@ -465,5 +494,39 @@ mod tests {
         let change = change_for(&value, Some(RegistryData::Number(1)), false);
         assert!(!change.delete_key);
         assert_eq!(change.to, Some(RegistryData::Number(0)));
+    }
+
+    #[test]
+    fn apply_and_restore_puts_a_custom_value_back() {
+        let path = format!("Software\\W1ndOwS\\Test-{}", std::process::id());
+        let value = RegistryValue {
+            hive: RegistryHive::HKCU,
+            path,
+            name: "Value".into(),
+            value_type: RegistryValueType::Dword,
+            on: RegistryData::Number(1),
+            off: RegistryData::Number(0),
+            delete_when_off: false,
+            delete_key_when_off: false,
+        };
+        let tweak = Tweak {
+            id: "test.restore".into(),
+            title: "Restore test".into(),
+            requires_elevation: false,
+            default_enabled: false,
+            action: Action::Registry {
+                values: vec![value.clone()],
+            },
+        };
+
+        let _ = delete_key(&value);
+        write_value(&value, &RegistryData::Number(7)).unwrap();
+        let preview = apply_checked(&tweak, true).unwrap();
+        assert_eq!(read_value(&value).unwrap(), Some(RegistryData::Number(1)));
+
+        restore_changes(&tweak, &preview.changes).unwrap();
+        assert_eq!(read_value(&value).unwrap(), Some(RegistryData::Number(7)));
+
+        let _ = delete_key(&value);
     }
 }

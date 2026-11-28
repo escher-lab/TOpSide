@@ -39,5 +39,5 @@ Do not open a public issue for a vulnerability. You should get a reply within se
 ## Release integrity
 
 - Release builds are produced by the workflow in `.github/workflows/release.yml` from a tag in this repository.
-- Installers are not code-signed yet. The README says so. Verify a download against the checksum published with the release, or build from source.
+- Installers are not code-signed yet. The README says so. Build from source if you would rather not trust a download.
 - Dependencies are pinned by `package-lock.json` and `Cargo.lock`; review a lockfile change like any other code change.

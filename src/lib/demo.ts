@@ -205,6 +205,11 @@ export const demo = {
     const entry = history.find((item) => item.id === historyId)
     if (!entry) throw new Error(`Unknown history entry: ${historyId}`)
     if (entry.reverted) throw new Error("That change was already undone")
+    const newer = history.some(
+      (item) =>
+        item.tweakId === entry.tweakId && !item.reverted && item.id > entry.id,
+    )
+    if (newer) throw new Error("Undo the newer change to this setting first")
     const restored = !entry.enabled
     enabledById.set(entry.tweakId, restored)
     history = history.map((item) =>

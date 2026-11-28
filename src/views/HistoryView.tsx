@@ -17,6 +17,17 @@ export function HistoryView({
 }) {
   const { data, error, loading, reload } = useLoad(getHistory)
 
+  // Only the newest applied change to a setting can be undone: an older undo would
+  // silently overwrite the newer one, which history would still call applied.
+  const newestApplied = new Map<string, number>()
+  for (const entry of data ?? []) {
+    if (entry.reverted) continue
+    const current = newestApplied.get(entry.tweakId)
+    if (current === undefined || entry.id > current) {
+      newestApplied.set(entry.tweakId, entry.id)
+    }
+  }
+
   return (
     <>
       <div className="page-head">
@@ -25,6 +36,7 @@ export function HistoryView({
           <p>
             Every change W1ndOwS has made on this PC, newest first. Undo puts the
             previous registry values back; the entry stays here, marked as undone.
+            If a setting changed more than once, undo the newest change first.
           </p>
         </div>
       </div>
@@ -76,31 +88,38 @@ export function HistoryView({
               </tr>
             </thead>
             <tbody>
-              {data.map((entry) => (
-                <tr key={entry.id}>
-                  <td className="time">{formatDateTime(entry.at)}</td>
-                  <td>
-                    <strong>{entry.title}</strong>
-                    <div className="muted">{entry.tweakId}</div>
-                  </td>
-                  <td>{entry.enabled ? "Turned on" : "Turned off"}</td>
-                  <td>
-                    <span className="history-state">
-                      {entry.reverted ? "Undone" : "Applied"}
-                    </span>
-                  </td>
-                  <td>
-                    <Button
-                      className="btn btn-sm"
-                      disabled={entry.reverted}
-                      onClick={() => onRevert(entry)}
-                    >
-                      <Undo2 size={14} aria-hidden="true" />
-                      Undo
-                    </Button>
-                  </td>
-                </tr>
-              ))}
+              {data.map((entry) => {
+                const blocked =
+                  !entry.reverted && newestApplied.get(entry.tweakId) !== entry.id
+                return (
+                  <tr key={entry.id}>
+                    <td className="time">{formatDateTime(entry.at)}</td>
+                    <td>
+                      <strong>{entry.title}</strong>
+                      <div className="muted">{entry.tweakId}</div>
+                    </td>
+                    <td>{entry.enabled ? "Turned on" : "Turned off"}</td>
+                    <td>
+                      <span className="history-state">
+                        {entry.reverted ? "Undone" : "Applied"}
+                      </span>
+                    </td>
+                    <td>
+                      <Button
+                        className="btn btn-sm"
+                        disabled={entry.reverted || blocked}
+                        onClick={() => onRevert(entry)}
+                      >
+                        <Undo2 size={14} aria-hidden="true" />
+                        Undo
+                      </Button>
+                      {blocked && (
+                        <div className="muted">Undo the newer change first</div>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>

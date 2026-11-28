@@ -38,6 +38,7 @@ npm run tauri build         # MSI and NSIS installers
 ## Layout
 
 - `catalog/` — tweak definitions and schema.
+- `docs/` — README screenshot and the original product specification.
 - `src/` — React interface; `components/`, `views/`, `lib/`, `styles/`, `test/`.
 - `src-tauri/src/` — `catalog.rs`, `registry.rs`, `history.rs`, `diagnostics.rs`, `commands.rs`, `lib.rs`.
 - `.opencode/skills/` — app-local procedures; the tweak-adding procedure lives in `add-tweak`.

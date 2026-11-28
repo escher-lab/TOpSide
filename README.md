@@ -70,6 +70,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ```text
 W1ndOwS/
 ├─ catalog/                     tweak catalog and JSON Schema, shared by both sides
+├─ docs/                        README screenshot and the original specification
 ├─ src/                         React interface
 │  ├─ components/               controls, diff view, dialog, cards
 │  ├─ lib/                      catalog types, IPC wrappers, demo data, agent bridge
@@ -86,6 +87,8 @@ W1ndOwS/
 │  └─ tauri.conf.json
 └─ .github/workflows/release.yml
 ```
+
+The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
 
 ## Add a tweak
 

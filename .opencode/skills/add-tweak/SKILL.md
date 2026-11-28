@@ -49,7 +49,7 @@ A tweak is one declarative object in `catalog/tweaks-catalog.json`. The React in
 
 ## Removing or changing a tweak
 
-- Removing an id from the catalog does not remove it from existing history. The History view skips the undo button when an id no longer resolves. That is intentional; do not rewrite old history.
+- Removing an id from the catalog does not remove it from existing history. Undo then reports that the setting is no longer in the catalog instead of guessing. That is intentional; do not rewrite old history.
 - Changing `on` or `off` for an id that already has history changes what a future undo writes. If the old meaning must stay, add a new id and leave the old one in place.
 - Changing `defaultEnabled` changes what Restore default writes. Check the explanation and summary still agree.
 

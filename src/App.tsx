@@ -248,6 +248,7 @@ export function App() {
               <TabsPanel value="overview">
                 <OverviewView
                   key={`overview-${dataVersion}`}
+                  version={dataVersion}
                   onOpenTab={setTab}
                   enabledCount={enabledCount}
                   totalControls={tweaks.length}

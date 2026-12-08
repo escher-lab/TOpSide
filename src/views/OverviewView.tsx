@@ -3,28 +3,30 @@ import { Button } from "@ui-sdk/react/button"
 import { getRecentEvents, getSystemSummary, checkAppUpdates } from "../lib/ipc"
 import { formatBytes, formatDateTime, percent } from "../lib/format"
 import type { AppTab } from "../lib/tabs"
-import { useLoad } from "../hooks/useLoad"
+import { useCachedLoad } from "../hooks/useCachedLoad"
 import { InsightCard } from "../components/InsightCard"
 
 export function OverviewView({
+  version,
   onOpenTab,
   enabledCount,
   totalControls,
 }: {
+  version: number
   onOpenTab: (tab: AppTab) => void
   enabledCount: number
   totalControls: number
 }) {
-  const { data, error, loading, reload } = useLoad(async () => {
-    const [system, updates, events] = await Promise.all([
+  const summaryLoad = useCachedLoad("overview:summary", version, async () => {
+    const [system, events] = await Promise.all([
       getSystemSummary(),
-      checkAppUpdates(),
       getRecentEvents(),
     ])
-    return { system, updates, events }
+    return { system, events }
   })
+  const updatesLoad = useCachedLoad("overview:updates", version, checkAppUpdates)
 
-  if (loading) {
+  if (summaryLoad.loading && !summaryLoad.data) {
     return (
       <div className="loading" role="status">
         <RefreshCw size={16} aria-hidden="true" />
@@ -33,25 +35,48 @@ export function OverviewView({
     )
   }
 
-  if (error || !data) {
+  if (summaryLoad.error || !summaryLoad.data) {
     return (
       <div className="banner banner-negative" role="alert">
         <div>
           <strong>Could not read this PC.</strong>
-          <p>{error}</p>
+          <p>{summaryLoad.error}</p>
         </div>
-        <Button className="btn" onClick={reload}>
+        <Button className="btn" onClick={summaryLoad.reload}>
           Try again
         </Button>
       </div>
     )
   }
 
-  const { system, updates, events } = data
+  const { system, events } = summaryLoad.data
+  const updates = updatesLoad.data
+  const updatesReady = !updatesLoad.loading && !updatesLoad.error && updates !== null
+  const updateCount = updates?.updates.length ?? 0
+  const updateDescription = updatesLoad.loading
+    ? "Checking installed apps with winget. The rest of this page is ready."
+    : updatesLoad.error
+      ? updatesLoad.error
+      : updates?.message || "Updates that winget can see for installed apps."
+  const updateValue =
+    updatesReady && updates.status === "ok" ? `${updateCount}` : "—"
+  const updateSub = updatesLoad.loading
+    ? "checking now"
+    : updatesLoad.error
+      ? "unavailable"
+      : updates?.status === "ok"
+        ? updateCount === 1
+          ? "app has an update"
+          : "apps have updates"
+        : updates?.status ?? "unavailable"
+  const updateTone = updatesReady
+    ? updateCount > 0
+      ? "warning"
+      : "positive"
+    : undefined
   const totalStorage = system.disks.reduce((sum, disk) => sum + disk.totalBytes, 0)
   const freeStorage = system.disks.reduce((sum, disk) => sum + disk.freeBytes, 0)
   const memoryUsed = Math.max(0, system.memoryBytes - system.os.freeMemoryBytes)
-  const updateCount = updates.updates.length
   const warningCount = events.filter((event) => /error|warning|critical/i.test(event.level)).length
 
   return (
@@ -152,16 +177,10 @@ export function OverviewView({
 
         <InsightCard
           title="App updates"
-          description={updates.message || "Updates that winget can see for installed apps."}
-          value={updates.status === "ok" ? `${updateCount}` : "—"}
-          sub={
-            updates.status === "ok"
-              ? updateCount === 1
-                ? "app has an update"
-                : "apps have updates"
-              : updates.status
-          }
-          tone={updateCount > 0 ? "warning" : "positive"}
+          description={updateDescription}
+          value={updateValue}
+          sub={updateSub}
+          tone={updateTone}
           actions={
             <Button className="btn" onClick={() => onOpenTab("updates")}>
               Review updates

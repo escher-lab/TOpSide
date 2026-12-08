@@ -32,7 +32,7 @@ The catalog currently has no `HKLM` tweaks. When one is added, it will require a
 
 Builds are published on the [Releases page](https://github.com/escher-lab/TOpSide/releases) as an `.msi` and an NSIS `.exe`.
 
-The installers are not code-signed yet, so Windows SmartScreen may ask you to confirm the publisher. You can build from source with the steps below if you would rather not trust a download.
+The release workflow signs the installers when a signing certificate is configured for the repository. Until then, Windows SmartScreen may ask you to confirm the publisher. You can build from source with the steps below if you would rather not trust a download.
 
 ## Develop
 
@@ -104,7 +104,7 @@ TOpSide has no accounts, analytics, or remote logging. History is stored in the 
 - **Startup and Updates are read-only.** TOpSide lists what starts and what `winget` can update; it does not disable startup apps or install updates.
 - **No profile export or import.** History can undo changes made here, but a setup cannot yet be copied to another PC as JSON.
 - **No System Restore point.** Undo restores the values TOpSide recorded; it is not a substitute for a Windows restore point before a high-impact change.
-- **Installers are unsigned.** SmartScreen may warn. Build from source if you prefer.
+- **Installers may be unsigned.** The release workflow signs them when a certificate secret is set; without one, SmartScreen may warn. Build from source if you prefer.
 - **The event list is short.** It shows the last few warnings and errors, not a full Event Viewer.
 
 ## License

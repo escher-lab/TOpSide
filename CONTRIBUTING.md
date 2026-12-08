@@ -55,6 +55,21 @@ cargo test --manifest-path src-tauri/Cargo.toml
 - Do not add a general-purpose PowerShell runner. Each script belongs in `diagnostics.rs` as a fixed constant.
 - Report a vulnerability privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
+## Sign a release
+
+The release workflow signs both installers when these repository secrets exist:
+
+- `WINDOWS_CERTIFICATE`: the base64 text of a code-signing `.pfx` file.
+- `WINDOWS_CERTIFICATE_PASSWORD`: the password for that file.
+
+Create the first value on the machine that holds the certificate:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes('codesign.pfx'))
+```
+
+The workflow imports the certificate into the runner's user store and builds with its thumbprint, SHA-256, and a DigiCert timestamp. Without the secrets it still builds and publishes, unsigned. Azure Trusted Signing is not wired up; it would need a `signCommand` step in the workflow.
+
 ## Commits
 
 Keep one idea per commit. A tweak addition is one commit with its catalog entry and any test changes. Say what the person can now do, not which files moved.

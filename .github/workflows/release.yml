@@ -37,6 +37,34 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Prepare code signing
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $config = @{}
+          if ($env:WINDOWS_CERTIFICATE) {
+            $pfx = Join-Path $env:RUNNER_TEMP 'codesign.pfx'
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+            $password = ConvertTo-SecureString -String $env:WINDOWS_CERTIFICATE_PASSWORD -Force -AsPlainText
+            $certificate = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password
+            Remove-Item $pfx
+            $config = @{
+              bundle = @{
+                windows = @{
+                  certificateThumbprint = $certificate.Thumbprint
+                  digestAlgorithm = 'sha256'
+                  timestampUrl = 'http://timestamp.digicert.com'
+                }
+              }
+            }
+            Write-Output "Signing with certificate $($certificate.Thumbprint)."
+          } else {
+            Write-Output 'No signing certificate secret; building unsigned installers.'
+          }
+          $config | ConvertTo-Json -Depth 6 | Set-Content -Path 'signing.conf.json' -Encoding utf8
+
       - name: Build and publish the release
         uses: tauri-apps/tauri-action@v0
         env:
@@ -50,7 +78,7 @@ jobs:
             - `*_x64_en-US.msi` for a standard Windows installer.
             - `*_x64-setup.exe` for the NSIS installer.
 
-            The installers are not code-signed yet. Windows SmartScreen may ask you to confirm the publisher. You can build from source with the steps in the README instead.
+            Windows SmartScreen may ask you to confirm the publisher the first time you run an installer. You can build from source with the steps in the README instead.
           releaseDraft: true
           prerelease: false
-          args: --bundles msi,nsis
+          args: --bundles msi,nsis --config signing.conf.json

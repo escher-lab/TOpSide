@@ -3,6 +3,7 @@ dist/
 coverage/
 src-tauri/target/
 src-tauri/gen/schemas/
+signing.conf.json
 *.local
 .env
 .env.*

@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -78,7 +80,33 @@ jobs:
             - `*_x64_en-US.msi` for a standard Windows installer.
             - `*_x64-setup.exe` for the NSIS installer.
 
+            Each installer is listed in `SHA256SUMS.txt` and has a build provenance attestation. The README has the two commands that check a download.
+
             Windows SmartScreen may ask you to confirm the publisher the first time you run an installer. You can build from source with the steps in the README instead.
           releaseDraft: true
           prerelease: false
           args: --bundles msi,nsis --config signing.conf.json
+
+      - name: Write installer checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path 'src-tauri/target/release/bundle' -Recurse -File |
+            Where-Object { $_.Extension -in '.msi', '.exe' }
+          if ($files.Count -eq 0) { throw 'No installers found to hash.' }
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -Path $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          $lines | Set-Content -Path 'SHA256SUMS.txt' -Encoding ascii
+          Get-Content 'SHA256SUMS.txt'
+
+      - name: Attest installer provenance
+        uses: actions/attest@v4
+        with:
+          subject-checksums: SHA256SUMS.txt
+
+      - name: Attach installer checksums
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" SHA256SUMS.txt --repo "${{ github.repository }}" --clobber

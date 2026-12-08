@@ -20,7 +20,7 @@ export function StartupView() {
 
       <div className="banner banner-warning">
         <span>
-          W1ndOwS does not disable startup apps yet. Use Task Manager &gt;
+          TOpSide does not disable startup apps yet. Use Task Manager &gt;
           Startup apps to turn one off; this list is here so nothing starts
           without you knowing.
         </span>

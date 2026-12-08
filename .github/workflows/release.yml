@@ -43,9 +43,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: "W1ndOwS ${{ github.ref_name }}"
+          releaseName: "TOpSide ${{ github.ref_name }}"
           releaseBody: |
-            Windows 11+ installers for W1ndOwS ${{ github.ref_name }}.
+            Windows 11+ installers for TOpSide ${{ github.ref_name }}.
 
             - `*_x64_en-US.msi` for a standard Windows installer.
             - `*_x64-setup.exe` for the NSIS installer.

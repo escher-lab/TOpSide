@@ -1,4 +1,4 @@
-//! A local, append-only record of every change made through W1ndOwS. The record holds
+//! A local, append-only record of every change made through TOpSide. The record holds
 //! the exact before and after values, so an undo restores what was there rather than
 //! guessing at a Windows default.
 
@@ -82,7 +82,7 @@ impl History {
             self.entries.retain(|candidate| candidate.id != entry.id);
             self.next_id = entry.id;
             return Err(format!(
-                "The change was applied, but W1ndOwS could not save its undo history: {error}. The change was put back."
+                "The change was applied, but TOpSide could not save its undo history: {error}. The change was put back."
             ));
         }
         Ok(entry)
@@ -102,7 +102,7 @@ impl History {
                 entry.reverted = false;
             }
             return Err(format!(
-                "W1ndOwS could not update its undo history: {error}."
+                "TOpSide could not update its undo history: {error}."
             ));
         }
         Ok(updated)
@@ -122,7 +122,7 @@ fn history_path() -> PathBuf {
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("USERPROFILE").map(PathBuf::from))
         .unwrap_or_else(std::env::temp_dir);
-    base.join("W1ndOwS").join("history.json")
+    base.join("TOpSide").join("history.json")
 }
 
 fn now_ms() -> u64 {
@@ -140,7 +140,7 @@ mod tests {
     fn change() -> PreviewChange {
         PreviewChange {
             hive: RegistryHive::HKCU,
-            path: "Software\\W1ndOwS\\Test".into(),
+            path: "Software\\TOpSide\\Test".into(),
             name: "Value".into(),
             value_type: RegistryValueType::Dword,
             from: Some(RegistryData::Number(0)),

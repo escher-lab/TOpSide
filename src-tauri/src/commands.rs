@@ -1,4 +1,4 @@
-//! The only places W1ndOwS starts another process. Every command is a fixed string in
+//! The only places TOpSide starts another process. Every command is a fixed string in
 //! this repository: the frontend cannot pass an argument, a script or a shell fragment.
 //! PowerShell receives a constant script; winget receives a constant argument list.
 

@@ -172,7 +172,7 @@ export function OverviewView({
 
         <InsightCard
           title="Controls"
-          description="Settings W1ndOwS can change for your account, each with a visible registry change and a way back."
+          description="Settings TOpSide can change for your account, each with a visible registry change and a way back."
           value={`${enabledCount} of ${totalControls}`}
           sub="switches are on"
           actions={

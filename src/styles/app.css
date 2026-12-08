@@ -1,4 +1,4 @@
-/* W1ndOwS — app layout on top of Nordic Light. Colours come from tokens.css only. */
+/* TOpSide — app layout on top of Nordic Light. Colours come from tokens.css only. */
 
 /* The window never scrolls; only the pane inside it does. `100vh` inside a WebView can
  * include the window frame, which leaves a second scrollbar beside the pane's own. */

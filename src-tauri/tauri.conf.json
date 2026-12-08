@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "W1ndOwS",
+  "productName": "TOpSide",
   "version": "0.1.0",
-  "identifier": "io.github.ihardenburgh.w1ndows",
+  "identifier": "io.github.ihardenburgh.topside",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "W1ndOwS",
+        "title": "TOpSide",
         "width": 1180,
         "height": 800,
         "minWidth": 880,
@@ -39,7 +39,7 @@
     ],
     "publisher": "Ian Hardenburgh",
     "shortDescription": "Windows 11+ insights and reversible controls",
-    "longDescription": "W1ndOwS explains what is happening on your PC in plain English, shows the exact registry change behind every switch, and keeps a local history so every change can be undone.",
+    "longDescription": "TOpSide explains what is happening on your PC in plain English, shows the exact registry change behind every switch, and keeps a local history so every change can be undone.",
     "copyright": "Copyright (c) 2026 Ian Hardenburgh",
     "category": "Utility",
     "windows": {

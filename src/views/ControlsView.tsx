@@ -6,7 +6,7 @@ import { TweakRow } from "../components/TweakRow"
 const groupNotes: Record<TweakGroup, string> = {
   explorer: "Changes that take effect the next time File Explorer refreshes or you sign in.",
   privacy: "What Windows shares and remembers. Microsoft account settings may need a sign-in to catch up.",
-  startup: "What runs when you sign in. W1ndOwS reads this list and leaves it alone.",
+  startup: "What runs when you sign in. TOpSide reads this list and leaves it alone.",
   power: "How Windows balances performance and battery. These are machine-wide and need administrator approval.",
 }
 

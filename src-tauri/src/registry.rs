@@ -157,7 +157,7 @@ fn write_value(spec: &RegistryValue, data: &RegistryData) -> Result<(), String> 
     let root = hive_key(spec.hive);
     let (key, _) = root.create_subkey(&spec.path).map_err(|error| {
         format!(
-            "Could not open {} for writing: {error}. Run W1ndOwS as administrator if this is a machine-wide setting.",
+            "Could not open {} for writing: {error}. Run TOpSide as administrator if this is a machine-wide setting.",
             location(spec)
         )
     })?;
@@ -343,7 +343,7 @@ pub fn apply_checked(tweak: &Tweak, enabled: bool) -> Result<TweakPreview, Strin
     if tweak.needs_elevation() {
         return Err(
             "This tweak needs administrator approval for a machine-wide registry key. \
-             Close W1ndOwS, run it as administrator, and try again."
+             Close TOpSide, run it as administrator, and try again."
                 .into(),
         );
     }
@@ -380,7 +380,7 @@ pub fn restore_changes(tweak: &Tweak, changes: &[PreviewChange]) -> Result<(), S
     if tweak.needs_elevation() {
         return Err(
             "This tweak needs administrator approval for a machine-wide registry key. \
-             Close W1ndOwS, run it as administrator, and try again."
+             Close TOpSide, run it as administrator, and try again."
                 .into(),
         );
     }
@@ -419,7 +419,7 @@ pub fn restore_applied(tweak: &Tweak, changes: &[PreviewChange]) -> Result<(), S
     if tweak.needs_elevation() {
         return Err(
             "This tweak needs administrator approval for a machine-wide registry key. \
-             Close W1ndOwS, run it as administrator, and try again."
+             Close TOpSide, run it as administrator, and try again."
                 .into(),
         );
     }
@@ -450,7 +450,7 @@ mod tests {
     fn spec(delete_key_when_off: bool) -> RegistryValue {
         RegistryValue {
             hive: RegistryHive::HKCU,
-            path: "Software\\W1ndOwS\\Test".into(),
+            path: "Software\\TOpSide\\Test".into(),
             name: if delete_key_when_off { "".into() } else { "Value".into() },
             value_type: RegistryValueType::Dword,
             on: RegistryData::Number(1),
@@ -498,7 +498,7 @@ mod tests {
 
     #[test]
     fn apply_and_restore_puts_a_custom_value_back() {
-        let path = format!("Software\\W1ndOwS\\Test-{}", std::process::id());
+        let path = format!("Software\\TOpSide\\Test-{}", std::process::id());
         let value = RegistryValue {
             hive: RegistryHive::HKCU,
             path,

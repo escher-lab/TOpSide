@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://w1ndows.local/schemas/tweaks-catalog.schema.json",
-  "title": "W1ndOwS tweak catalog",
-  "description": "Declarative definitions of every setting W1ndOwS can read or change. Both the React interface and the Rust backend load this file; the backend only accepts a tweak id, never a command.",
+  "$id": "https://topside.local/schemas/tweaks-catalog.schema.json",
+  "title": "TOpSide tweak catalog",
+  "description": "Declarative definitions of every setting TOpSide can read or change. Both the React interface and the Rust backend load this file; the backend only accepts a tweak id, never a command.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "tweaks"],

@@ -12,7 +12,7 @@ export function UpdatesView() {
         <div>
           <h2>Updates</h2>
           <p>
-            A read-only check of installed apps that winget knows about. W1ndOwS
+            A read-only check of installed apps that winget knows about. TOpSide
             does not install updates for you.
           </p>
         </div>

@@ -1,6 +1,6 @@
 ---
 name: Add Tweak
-description: Add, change or remove a setting in the W1ndOwS tweak catalog. Use when a new Windows user-level switch is wanted, when catalog copy or a registry value needs correcting, or when a tweak's default, risk or elevation flag changes.
+description: Add, change or remove a setting in the TOpSide tweak catalog. Use when a new Windows user-level switch is wanted, when catalog copy or a registry value needs correcting, or when a tweak's default, risk or elevation flag changes.
 ---
 
 # Add a tweak
@@ -33,7 +33,7 @@ A tweak is one declarative object in `catalog/tweaks-catalog.json`. The React in
    - `deleteKeyWhenOff`: `true` only when the key itself is the setting. This removes the key and its values.
 4. **Set the flags.**
    - `requiresElevation` must equal whether any value uses `HKLM`. A test enforces it.
-   - `defaultEnabled` is the state before W1ndOwS touches the value. It drives Restore default and the browser preview.
+   - `defaultEnabled` is the state before TOpSide touches the value. It drives Restore default and the browser preview.
 5. **Add the object to the end of the `tweaks` array.** Keep two-space indentation and the existing field order so the diff stays readable.
 6. **Check the preview.** `npm run dev` uses `src/lib/demo.ts`, which derives its state from `defaultEnabled`. No demo edit is needed unless the tweak needs a special current value.
 7. **Run the checks.**

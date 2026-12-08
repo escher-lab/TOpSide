@@ -17,7 +17,7 @@ Do not open a public issue for a vulnerability. You should get a reply within se
 
 ## Elevation policy
 
-- W1ndOwS starts as a standard user and reads diagnostics without elevation.
+- TOpSide starts as a standard user and reads diagnostics without elevation.
 - Version 0.1 writes only values under `HKEY_CURRENT_USER`. Those values affect the signed-in account, not the machine.
 - A catalog entry that uses `HKEY_LOCAL_MACHINE` sets `requiresElevation`. The backend refuses it with a message asking the person to run the app as administrator. It does not trigger a UAC prompt on its own.
 - A future elevated flow must explain why the permission is needed before the prompt, act on one named tweak, and leave a history entry like any other change.

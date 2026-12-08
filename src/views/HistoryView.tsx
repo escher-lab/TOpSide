@@ -34,7 +34,7 @@ export function HistoryView({
         <div>
           <h2>History</h2>
           <p>
-            Every change W1ndOwS has made on this PC, newest first. Undo puts the
+            Every change TOpSide has made on this PC, newest first. Undo puts the
             previous registry values back; the entry stays here, marked as undone.
             If a setting changed more than once, undo the newest change first.
           </p>

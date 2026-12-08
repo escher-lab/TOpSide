@@ -1,4 +1,4 @@
-//! The tweak catalog is the single source of truth for every setting W1ndOwS can
+//! The tweak catalog is the single source of truth for every setting TOpSide can
 //! inspect or change. The frontend and this backend both load this one file, and the
 //! backend resolves an id to a declarative registry action here. A caller never sends
 //! a command, a registry path or a value.

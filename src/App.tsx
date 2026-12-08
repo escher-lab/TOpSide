@@ -182,10 +182,10 @@ export function App() {
         <header className="topbar">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">
-              W1
+              TO
             </span>
             <div>
-              <h1 className="brand-name">W1ndOwS</h1>
+              <h1 className="brand-name">TOpSide</h1>
               <p className="brand-sub">Windows 11 companion</p>
             </div>
           </div>

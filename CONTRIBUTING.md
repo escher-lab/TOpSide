@@ -1,6 +1,6 @@
-# Contributing to W1ndOwS
+# Contributing to TOpSide
 
-W1ndOwS changes Windows settings for people who do not want to read a registry tutorial. A contribution is welcome when it makes a setting easier to understand and easier to undo, without hiding what it does.
+TOpSide changes Windows settings for people who do not want to read a registry tutorial. A contribution is welcome when it makes a setting easier to understand and easier to undo, without hiding what it does.
 
 ## Add a safe tweak
 
@@ -12,7 +12,7 @@ W1ndOwS changes Windows settings for people who do not want to read a registry t
    - `explanation`: one short paragraph that says why it matters and what changes. Avoid "enhance", "optimize", and "unleash".
    - `technical`: the exact key, value name and meaning of each value, for the Technical toggle.
 4. **Declare the action.** Add every value the setting needs under `action.values`. Each value names its `hive`, `path`, `name`, `type`, and its `on` and `off` data. Use `deleteWhenOff` when Windows treats a missing value as off. Use `deleteKeyWhenOff` only when the whole key is the setting.
-5. **Set `defaultEnabled`.** This is what Windows does before W1ndOwS touches it. It drives the "Restore default" action and the browser preview.
+5. **Set `defaultEnabled`.** This is what Windows does before TOpSide touches it. It drives the "Restore default" action and the browser preview.
 6. **Set `requiresElevation`.** It must be `true` exactly when a value uses `HKLM`. The catalog test enforces this.
 7. **Add the catalog entry and run the checks.** The Rust side reads the same file; there is no second registration step.
 

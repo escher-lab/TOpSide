@@ -160,7 +160,7 @@ fn parse_list<T: for<'de> Deserialize<'de>>(text: &str) -> Vec<T> {
 pub fn system_summary() -> Result<SystemSummary, String> {
     let raw = commands::powershell(SYSTEM_SCRIPT)?;
     serde_json::from_str(clean(&raw)).map_err(|error| {
-        format!("Windows returned system information W1ndOwS could not read: {error}")
+        format!("Windows returned system information TOpSide could not read: {error}")
     })
 }
 

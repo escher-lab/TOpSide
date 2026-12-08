@@ -176,5 +176,5 @@ pub fn run() {
             get_history
         ])
         .run(tauri::generate_context!())
-        .expect("error while running W1ndOwS");
+        .expect("error while running TOpSide");
 }

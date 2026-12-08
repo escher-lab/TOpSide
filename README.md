@@ -30,7 +30,7 @@ The catalog currently has no `HKLM` tweaks. When one is added, it will require a
 
 ## Download
 
-Builds are published on the [Releases page](https://github.com/ihardenburgh/topside/releases) as an `.msi` and an NSIS `.exe`.
+Builds are published on the [Releases page](https://github.com/escher-lab/TOpSide/releases) as an `.msi` and an NSIS `.exe`.
 
 The installers are not code-signed yet, so Windows SmartScreen may ask you to confirm the publisher. You can build from source with the steps below if you would rather not trust a download.
 

@@ -5,7 +5,7 @@ description = "Windows 11+ system insights and an enhanced, reversible control p
 authors = ["Ian Hardenburgh"]
 edition = "2021"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ihardenburgh/topside"
+repository = "https://github.com/escher-lab/TOpSide"
 rust-version = "1.77.2"
 
 [lib]

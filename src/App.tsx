@@ -182,7 +182,8 @@ export function App() {
         <header className="topbar">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">
-              TO
+              <span>Ts</span>
+              <span>OS</span>
             </span>
             <div>
               <h1 className="brand-name">TOpSide</h1>

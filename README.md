@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/rope-mark.png" alt="TOpSide mark: a white Ts above a cobalt rope knot forming OS, inside a white square on black" width="128">
+</p>
+
 # TOpSide
 
 A Windows 11 companion that explains what is happening on your PC in plain English, shows the exact registry change behind every switch, and keeps a local history so every change can be undone.

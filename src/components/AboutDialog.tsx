@@ -1,0 +1,51 @@
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/react/dialog"
+import { Info, ShieldCheck } from "lucide-react"
+import ropeMark from "../assets/rope-mark.png"
+
+// The rope mark is only legible at 96 px and up, so the header keeps the mono
+// glyph and the About dialog gives the rope a surface where it can breathe.
+export function AboutDialog() {
+  return (
+    <Dialog>
+      <DialogTrigger className="btn btn-sm" aria-label="About TOpSide">
+        <Info size={15} aria-hidden="true" />
+        About
+      </DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent className="about-dialog">
+        <img
+          className="about-mark"
+          src={ropeMark}
+          alt=""
+          width={128}
+          height={128}
+        />
+        <div className="about-text">
+          <DialogTitle>TOpSide</DialogTitle>
+          <DialogDescription>
+            Version {__APP_VERSION__} · Windows 11 companion
+          </DialogDescription>
+        </div>
+        <p className="about-copy">
+          Explains what is happening on this PC, shows the exact change before it
+          is made, and keeps a history you can undo.
+        </p>
+        <p className="about-local">
+          <ShieldCheck size={15} aria-hidden="true" />
+          Everything stays on this computer.
+        </p>
+        <footer>
+          <DialogClose className="btn">Close</DialogClose>
+        </footer>
+      </DialogContent>
+    </Dialog>
+  )
+}

@@ -40,6 +40,7 @@ import {
 import type { AppTab } from "./lib/tabs"
 import { tabLabels } from "./lib/tabs"
 import type { DetailLevel, HistoryEntry, Tweak, TweakState } from "./lib/types"
+import { AboutDialog } from "./components/AboutDialog"
 import {
   ConfirmChangeDialog,
   type PendingChange,
@@ -199,6 +200,7 @@ export function App() {
               <RefreshCw size={15} aria-hidden="true" />
               Refresh
             </Button>
+            <AboutDialog />
           </div>
         </header>
 

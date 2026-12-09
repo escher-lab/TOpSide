@@ -69,13 +69,16 @@ body {
   font-size: var(--text-sm);
 }
 
-.topbar .btn {
+/* Only the header's own buttons. The About dialog renders inside the topbar
+ * in the DOM (the top layer is visual), so a descendant selector would repaint
+ * its Close button as well. */
+.topbar-actions > .btn {
   border-color: var(--on-bar-muted);
   background: transparent;
   color: var(--on-bar);
 }
 
-.topbar .btn:hover {
+.topbar-actions > .btn:hover {
   border-color: var(--on-bar);
   background: transparent;
   color: var(--on-bar);
@@ -555,6 +558,57 @@ body {
   align-items: center;
   gap: var(--space-2);
   white-space: nowrap;
+}
+
+/* --- about ---------------------------------------------------------------- */
+
+.about-dialog {
+  width: min(26rem, calc(100% - 2rem));
+  align-items: center;
+  text-align: center;
+}
+
+.about-mark {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.about-dialog [data-slot="dialog-description"] {
+  font-size: var(--text-sm);
+}
+
+.about-copy {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.about-local {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.about-local svg {
+  flex: none;
+  color: var(--accent);
+}
+
+[data-slot="dialog-content"].about-dialog:not(.drawer) > footer {
+  align-self: stretch;
+  justify-content: center;
 }
 
 /* --- toast title prefix --------------------------------------------------- */

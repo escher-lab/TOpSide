@@ -94,7 +94,7 @@ TOpSide/
 ├─ src/                         React interface
 │  ├─ components/               controls, diff view, dialog, cards
 │  ├─ lib/                      catalog types, IPC wrappers, demo data, agent bridge
-│  ├─ styles/                   Nordic Light tokens, base, ui-sdk and app styles
+│  ├─ styles/                   warm-paper tokens, base, ui-sdk and app styles
 │  └─ views/                    Overview, Controls, Startup, Updates, History
 ├─ src-tauri/
 │  ├─ src/

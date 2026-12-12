@@ -1,10 +1,10 @@
-/* Nordic Light — the look for UI SDK's components (https://ui-sdk.dev), added 2026-11-19.
+/* Warm paper — the look for UI SDK's components (https://ui-sdk.dev), added 2026-11-19.
  * Load after tokens.css and base.css. Do NOT also load @ui-sdk/core/web.css: this replaces it.
  *
  * UI SDK gives behaviour (keyboard, focus, popups, selection, screen reader support) and renders
  * parts with no styles. Every part carries data-slot="<component>-<part>" and its state as
  * attributes (data-open, data-highlighted, data-selected, data-checked, data-disabled ...).
- * Everything here keys on those, so a UI SDK part takes the Nordic Light look with no class
+ * Everything here keys on those, so a UI SDK part takes the app's look with no class
  * names: write the composition from the docs and leave className off unless a view needs more.
  *
  * Unlayered on purpose: these rules beat UI SDK's own small "ui-sdk" layer (closed popups
@@ -292,9 +292,7 @@
 [data-slot="toast"][data-type="warning"] { border-left-color: var(--warning); }
 [data-slot="toast"][data-type="info"] { border-left-color: var(--accent); }
 [data-slot="toast-title"] { flex: 1 1 60%; margin: 0; font-size: var(--text-base); font-weight: var(--weight-strong); }
-[data-slot="toast"][data-type="success"] [data-slot="toast-title"] { color: var(--positive); }
-[data-slot="toast"][data-type="error"] [data-slot="toast-title"] { color: var(--negative); }
-[data-slot="toast"][data-type="warning"] [data-slot="toast-title"] { color: var(--warning); }
+/* Type is carried by the icon and the left rule; titles stay ink for legibility. */
 [data-slot="toast-description"] { flex: 1 1 100%; order: 1; margin: 0; color: var(--muted); font-size: var(--text-sm); }
 [data-slot="toast-close"] { min-width: var(--target-min); min-height: var(--target-min); margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3)) calc(-1 * var(--space-2)) 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
 
@@ -323,7 +321,7 @@
 :is([data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"])[data-invalid] { border-color: var(--negative); }
 :is([data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]):focus-visible { box-shadow: var(--focus-ring); }
 
-[data-slot="switch"] { width: 2.75rem; height: 1.5rem; border-radius: var(--radius-pill); background: var(--raised); justify-content: flex-start; }
+[data-slot="switch"] { width: 2.75rem; height: 1.5rem; border-radius: var(--radius-pill); background: var(--surface); justify-content: flex-start; }
 [data-slot="switch"][data-checked] { background: var(--accent); border-color: var(--accent); }
 [data-slot="switch-thumb"] {
   display: block;
@@ -332,10 +330,10 @@
   margin-left: 0.125rem;
   border: var(--border-width) solid var(--border-strong);
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--ground);
   transition: translate var(--dur-fast) var(--ease-out);
 }
-[data-slot="switch-thumb"][data-checked] { translate: 1.25rem; border-color: var(--surface); }
+[data-slot="switch-thumb"][data-checked] { translate: 1.25rem; border-color: var(--ground); }
 [data-slot="switch-thumb"]:dir(rtl)[data-checked] { translate: -1.25rem; }
 
 [data-slot="checkbox"] { width: 1.25rem; height: 1.25rem; border-radius: var(--radius-sm); }
@@ -592,9 +590,9 @@ input[data-slot="command-input"] {
 [data-slot="resizable-handle"]:focus-visible { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 [data-slot="resizable-handle"][data-disabled] { background: var(--border); box-shadow: none; cursor: default; }
 
-/* --- the other components: Nordic Light over the generated layout ------------------------ */
+/* --- the other components: the app's look over the generated layout --------------------- */
 /* Added 2026-11-19 after rendering each live. The generated layer at the end of this file lays
- * them out; these rules give them Nordic's sizes, states and hit areas, and win over it. */
+ * them out; these rules give them the app's sizes, states and hit areas, and win over it. */
 
 /* Fields. A plain Input has no type attribute, so base.css's input rule misses it. */
 input:is([data-slot="input"], [data-slot="password-input-control"], [data-slot="autocomplete-input"],

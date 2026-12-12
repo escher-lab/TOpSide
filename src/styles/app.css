@@ -1,4 +1,4 @@
-/* TOpSide — app layout on top of Nordic Light. Colours come from tokens.css only. */
+/* TOpSide — app layout on top of the warm-paper tokens. Colours come from tokens.css only. */
 
 /* The window never scrolls; only the pane inside it does. `100vh` inside a WebView can
  * include the window frame, which leaves a second scrollbar beside the pane's own. */
@@ -428,8 +428,15 @@ body {
 }
 
 .risk[data-tone="positive"] svg { color: var(--positive); }
+.risk[data-tone="warning"] { border-color: var(--border-strong); }
 .risk[data-tone="warning"] svg { color: var(--warning); }
-.risk[data-tone="negative"] svg { color: var(--negative); }
+/* The riskiest setting is the one filled pill, not a red one. */
+.risk[data-tone="negative"] {
+  background: var(--negative);
+  border-color: var(--negative);
+  color: var(--on-accent);
+}
+.risk[data-tone="negative"] svg { color: var(--on-accent); }
 
 .status-line {
   display: inline-flex;

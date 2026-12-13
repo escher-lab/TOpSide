@@ -40,6 +40,7 @@ import {
 import type { AppTab } from "./lib/tabs"
 import { tabLabels } from "./lib/tabs"
 import type { DetailLevel, HistoryEntry, Tweak, TweakState } from "./lib/types"
+import brandMark from "./assets/brand-mark.png"
 import { AboutDialog } from "./components/AboutDialog"
 import {
   ConfirmChangeDialog,
@@ -182,10 +183,13 @@ export function App() {
       <div className="app">
         <header className="topbar">
           <div className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              <span>Ts</span>
-              <span>OS</span>
-            </span>
+            <img
+              className="brand-mark"
+              src={brandMark}
+              alt=""
+              width={36}
+              height={36}
+            />
             <div>
               <h1 className="brand-name">TOpSide</h1>
               <p className="brand-sub">Windows 11 companion</p>

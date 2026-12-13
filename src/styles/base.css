@@ -34,13 +34,13 @@ h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
   line-height: var(--leading-tight);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: var(--text-2xl); }
-h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-lg); }
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
 h4 { font-size: var(--text-base); }
 
 p { margin: 0 0 var(--space-4); max-width: var(--measure); }
@@ -48,7 +48,7 @@ p { margin: 0 0 var(--space-4); max-width: var(--measure); }
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { color: var(--accent-hover); }
 
-code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.9375em; }
+code, kbd, samp, pre, time { font-family: var(--font-mono); font-size: 0.9375em; }
 
 /* Figures line up in columns and never shift width as they change: the text face's own
  * tabular figures, so money doesn't look like code. */
@@ -109,7 +109,7 @@ code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.9375em; }
 
 /* A group of tiles or rows under its name, with a count or note beside it. */
 .group-head { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-8) 0 var(--space-3); }
-.group-head h2 { font-size: var(--text-lg); }
+.group-head h2 { font-size: var(--text-section); }
 .group-head .muted { font-size: var(--text-sm); }
 
 /* --- buttons -------------------------------------------------------------- */

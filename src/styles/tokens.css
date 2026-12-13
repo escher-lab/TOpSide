@@ -68,12 +68,12 @@
   --scrollbar-track: #CFB8A3;
 
   /* --- type ------------------------------------------------------------- */
-  /* One grotesk for everything, figures included (tabular), bundled with the app rather
-   * than fetched. Monospace is for code and file paths only. No serif in the interface;
-   * an app may use one for content that calls for it (a painting's title on its label). */
-  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-sans);
-  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* A three-part system, bundled with the app rather than fetched:
+   * Plus Jakarta Sans for display, Inter for body and UI, IBM Plex Mono for
+   * code, times and technical detail. No other families. */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
 
   /* 16px base. 13px is the floor, unless the person asks for smaller (an app may scale the
    * whole set, as Personal does at Ian's request). */
@@ -85,14 +85,22 @@
   --text-2xl: 1.625rem;       /* 26px: page titles, figures in tiles */
   --text-3xl: 2rem;           /* 32px */
 
+  /* Headings scale with the window; they never collapse into body size or
+   * jump at a breakpoint. Body stays at 1rem. */
+  --text-h1: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);   /* 28-36px */
+  --text-h2: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);  /* 22-28px */
+  --text-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);    /* 17-20px */
+  --text-section: var(--text-h3);
+
   --leading-tight: 1.2;
   --leading-snug: 1.4;
-  --leading-normal: 1.55;
+  --leading-normal: 1.6;      /* body: 1rem/1.6 */
   --leading-relaxed: 1.75;
 
   --weight-normal: 400;
   --weight-medium: 500;
-  --weight-strong: 650;
+  --weight-strong: 600;       /* emphasis and controls */
+  --weight-bold: 700;         /* display headings */
 
   --measure: 68ch;            /* max line length for prose */
 

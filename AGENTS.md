@@ -13,7 +13,7 @@ A local-only Windows 11+ companion: a plain-English health view, transparent con
 - Apply and undo go through `ConfirmChangeDialog`. Its confirm button carries `data-agent-confirm`, so an agent can prepare a change but a person must approve it.
 - The UI is built only with ui-sdk. Do not add a second component library, and do not hand-roll popups, focus management, or ARIA. Style from `data-slot` and state attributes.
 - `src/lib/demo.ts` supplies the browser-preview backend. Keep it in step with the IPC types so `npm run dev` still works without Tauri.
-- The design system is Nordic Light's structure with the warm-neutral palette: tokens in `src/styles/tokens.css`, ink on warm paper, one ink accent. Import order in `src/styles/global.css` is tokens, base, ui-sdk, app.
+- The design system is Nordic Light's structure with the warm-neutral palette: tokens in `src/styles/tokens.css`, ink on warm paper, one ink accent. Type is Plus Jakarta Sans for display, Inter for body and UI, and IBM Plex Mono for technical detail, all bundled through `@fontsource`. Import order in `src/styles/global.css` is tokens, base, ui-sdk, app.
 - The agent bridge lives in `src/lib/agent.ts` and is imported before React renders. Keep the `data-agent-confirm` gate and the agent test.
 
 ## Commands

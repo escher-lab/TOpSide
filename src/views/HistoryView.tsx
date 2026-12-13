@@ -93,7 +93,11 @@ export function HistoryView({
                   !entry.reverted && newestApplied.get(entry.tweakId) !== entry.id
                 return (
                   <tr key={entry.id}>
-                    <td className="time">{formatDateTime(entry.at)}</td>
+                    <td className="time">
+                      <time dateTime={new Date(entry.at).toISOString()}>
+                        {formatDateTime(entry.at)}
+                      </time>
+                    </td>
                     <td>
                       <strong>{entry.title}</strong>
                       <div className="muted">{entry.tweakId}</div>

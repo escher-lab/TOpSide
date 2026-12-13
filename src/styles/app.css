@@ -37,7 +37,7 @@ body {
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-medium);
   line-height: 1;
   letter-spacing: 0;
 }
@@ -251,7 +251,7 @@ body {
 }
 
 .section-head h2 {
-  font-size: var(--text-lg);
+  font-size: var(--text-section);
 }
 
 .section-head p {
@@ -273,7 +273,7 @@ body {
 }
 
 .insight h3 {
-  font-size: var(--text-lg);
+  font-size: var(--text-section);
 }
 
 .insight p {
@@ -322,7 +322,7 @@ body {
 }
 
 .control-group h2 {
-  font-size: var(--text-lg);
+  font-size: var(--text-section);
 }
 
 .control-group .group-note {
@@ -587,6 +587,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+
+.about-dialog [data-slot="dialog-title"] {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
 }
 
 .about-dialog [data-slot="dialog-description"] {

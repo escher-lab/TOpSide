@@ -10,8 +10,9 @@ import {
 import { Info, ShieldCheck } from "lucide-react"
 import ropeMark from "../assets/rope-mark.png"
 
-// The rope mark is only legible at 96 px and up, so the header keeps the mono
-// glyph and the About dialog gives the rope a surface where it can breathe.
+// The header shows the rope at 40 px, where the knot still reads as an emblem.
+// Windows icon frames at 48 px and below keep the mono glyph, and the About
+// dialog gives the rope a surface where it can breathe.
 export function AboutDialog() {
   return (
     <Dialog>

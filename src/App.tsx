@@ -40,7 +40,7 @@ import {
 import type { AppTab } from "./lib/tabs"
 import { tabLabels } from "./lib/tabs"
 import type { DetailLevel, HistoryEntry, Tweak, TweakState } from "./lib/types"
-import brandMark from "./assets/brand-mark.png"
+import ropeMark from "./assets/rope-mark.png"
 import { AboutDialog } from "./components/AboutDialog"
 import {
   ConfirmChangeDialog,
@@ -185,10 +185,10 @@ export function App() {
           <div className="brand">
             <img
               className="brand-mark"
-              src={brandMark}
+              src={ropeMark}
               alt=""
-              width={36}
-              height={36}
+              width={40}
+              height={40}
             />
             <div>
               <h1 className="brand-name">TOpSide</h1>

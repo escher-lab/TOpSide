@@ -40,8 +40,12 @@ const demoSystem: SystemSummary = {
     { name: "C:", label: "Windows", totalBytes: 931 * 1024 ** 3, freeBytes: 112 * 1024 ** 3 },
     { name: "D:", label: "Data", totalBytes: 1863 * 1024 ** 3, freeBytes: 1140 * 1024 ** 3 },
   ],
-  graphics: "NVIDIA GeForce RTX 4070",
-  driverVersion: "32.0.15.7283",
+  graphics: [
+    {
+      name: "NVIDIA GeForce RTX 4070",
+      driverVersion: "32.0.15.7283",
+    },
+  ],
 }
 
 const demoStartup: StartupApp[] = [

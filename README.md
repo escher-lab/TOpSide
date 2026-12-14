@@ -12,7 +12,7 @@ It is a small Tauri application. The interface runs in the WebView2 that ships w
 
 | Section | What you get |
 | --- | --- |
-| **Overview** | Windows version and build, processor, free memory, free storage per drive, and the last warnings and errors from the Windows event log. |
+| **Overview** | Windows version and build, processor, graphics adapters, free memory, free storage per drive, and the last warnings and errors from the Windows event log. |
 | **Controls** | Nine user-level settings for File Explorer, privacy and the clock. Every switch has a plain-English summary, a risk badge, and the exact `HKCU` value in technical mode. |
 | **Startup** | Everything Windows starts when you sign in, with the command and the place it starts from. Read-only. |
 | **Updates** | Installed apps that `winget` says have a newer version. Read-only. |

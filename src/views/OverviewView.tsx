@@ -78,6 +78,11 @@ export function OverviewView({
   const freeStorage = system.disks.reduce((sum, disk) => sum + disk.freeBytes, 0)
   const memoryUsed = Math.max(0, system.memoryBytes - system.os.freeMemoryBytes)
   const warningCount = events.filter((event) => /error|warning|critical/i.test(event.level)).length
+  const gpuCount = system.graphics.length
+  const osCaption = system.os.caption.replace("Microsoft ", "").trim()
+  const osValue = osCaption.startsWith("Windows ")
+    ? osCaption.slice("Windows ".length)
+    : osCaption
 
   return (
     <>
@@ -94,7 +99,7 @@ export function OverviewView({
       <section className="tiles figures" aria-label="System figures">
         <div className="tile">
           <div className="label">Windows</div>
-          <div className="value">{system.os.caption.replace("Microsoft ", "")}</div>
+          <div className="value">{osValue}</div>
           <div className="sub">Build {system.os.build}</div>
         </div>
         <div className="tile">
@@ -102,6 +107,17 @@ export function OverviewView({
           <div className="value">{system.cpu.cores} cores</div>
           <div className="sub">
             {system.cpu.logicalProcessors} threads · {system.cpu.name}
+          </div>
+        </div>
+        <div className="tile">
+          <div className="label">Graphics</div>
+          <div className="value">
+            {gpuCount === 0 ? "—" : `${gpuCount} GPU${gpuCount === 1 ? "" : "s"}`}
+          </div>
+          <div className="sub">
+            {gpuCount === 0
+              ? "Windows did not report a display adapter."
+              : system.graphics.map((gpu) => gpu.name).join(" · ")}
           </div>
         </div>
         <div className="tile">

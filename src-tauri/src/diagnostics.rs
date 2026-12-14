@@ -35,6 +35,13 @@ pub struct DiskInfo {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
+pub struct GpuInfo {
+    pub name: String,
+    pub driver_version: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
 pub struct SystemSummary {
     pub os: OsInfo,
     pub cpu: CpuInfo,
@@ -42,8 +49,7 @@ pub struct SystemSummary {
     pub manufacturer: String,
     pub model: String,
     pub disks: Vec<DiskInfo>,
-    pub graphics: String,
-    pub driver_version: String,
+    pub graphics: Vec<GpuInfo>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -78,7 +84,14 @@ $ErrorActionPreference = 'Stop'
 $os = Get-CimInstance Win32_OperatingSystem
 $cs = Get-CimInstance Win32_ComputerSystem
 $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
-$gpu = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Select-Object -First 1
+$gpus = @(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue |
+  Where-Object { -not [string]::IsNullOrWhiteSpace($_.Name) } |
+  ForEach-Object {
+    [pscustomobject]@{
+      name = [string]$_.Name
+      driverVersion = [string]$_.DriverVersion
+    }
+  })
 $disks = @(Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" -ErrorAction SilentlyContinue)
 [pscustomobject]@{
   os = [pscustomobject]@{
@@ -104,8 +117,7 @@ $disks = @(Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" -ErrorAction 
       freeBytes = [int64]$_.FreeSpace
     }
   })
-  graphics = [string]$gpu.Name
-  driverVersion = [string]$gpu.DriverVersion
+  graphics = @($gpus)
 } | ConvertTo-Json -Depth 6 -Compress
 "#;
 
@@ -260,6 +272,20 @@ mod tests {
         assert_eq!(summary.os.caption, "Windows 11");
         assert_eq!(summary.memory_bytes, 0);
         assert!(summary.disks.is_empty());
+        assert!(summary.graphics.is_empty());
+    }
+
+    #[test]
+    fn every_graphics_adapter_is_kept() {
+        let raw = r#"{"graphics":[
+            {"name":"AMD Radeon(TM) 610M","driverVersion":"32.0.21030.2001"},
+            {"name":"NVIDIA GeForce RTX 4070","driverVersion":"32.0.15.7283"}
+        ]}"#;
+        let summary: SystemSummary = serde_json::from_str(raw).expect("two adapters");
+
+        assert_eq!(summary.graphics.len(), 2);
+        assert_eq!(summary.graphics[0].name, "AMD Radeon(TM) 610M");
+        assert_eq!(summary.graphics[1].driver_version, "32.0.15.7283");
     }
 
     #[test]

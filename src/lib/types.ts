@@ -111,6 +111,11 @@ export interface DiskInfo {
   freeBytes: number
 }
 
+export interface GpuInfo {
+  name: string
+  driverVersion: string
+}
+
 export interface SystemSummary {
   os: OsInfo
   cpu: CpuInfo
@@ -118,8 +123,7 @@ export interface SystemSummary {
   manufacturer: string
   model: string
   disks: DiskInfo[]
-  graphics: string
-  driverVersion: string
+  graphics: GpuInfo[]
 }
 
 export interface StartupApp {

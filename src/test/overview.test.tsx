@@ -55,7 +55,7 @@ describe("OverviewView", () => {
     renderOverview()
 
     expect(await screen.findByText("This PC")).toBeInTheDocument()
-    expect(screen.getByText("Windows 11 Pro")).toBeInTheDocument()
+    expect(screen.getByText("11 Pro")).toBeInTheDocument()
     expect(
       screen.getByText(
         "Checking installed apps with winget. The rest of this page is ready.",
@@ -68,6 +68,17 @@ describe("OverviewView", () => {
     })
 
     expect(await screen.findByText("1 app can be updated.")).toBeInTheDocument()
+  })
+
+  it("shows the graphics adapters beside the processor", async () => {
+    vi.mocked(checkAppUpdates).mockResolvedValue(update)
+
+    renderOverview()
+
+    expect(await screen.findByText("This PC")).toBeInTheDocument()
+    expect(screen.getByText("Graphics")).toBeInTheDocument()
+    expect(screen.getByText("1 GPU")).toBeInTheDocument()
+    expect(screen.getByText("NVIDIA GeForce RTX 4070")).toBeInTheDocument()
   })
 
   it("does not run the update check again when the view remounts", async () => {

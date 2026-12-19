@@ -1,4 +1,4 @@
-/* TOpSide — app layout on top of the warm-paper tokens. Colours come from tokens.css only. */
+/* TOpSide — app layout on top of the hardenburgh.me tokens. Colours come from tokens.css only. */
 
 /* The window never scrolls; only the pane inside it does. `100vh` inside a WebView can
  * include the window frame, which leaves a second scrollbar beside the pane's own. */
@@ -24,23 +24,29 @@ body {
   min-width: 0;
 }
 
+/* The actual ship artwork from the TOpSide card on hardenburgh.me. */
 .brand-mark {
   display: block;
   width: 2.5rem;
   height: 2.5rem;
   flex: none;
-  border-radius: var(--radius-sm);
+  object-fit: contain;
 }
 
 .brand-name {
   margin: 0;
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
   color: var(--on-bar);
 }
 
 .brand-sub {
   margin: 0;
   font-size: var(--text-caption);
+  line-height: var(--leading-snug);
   color: var(--on-bar-muted);
 }
 
@@ -57,26 +63,12 @@ body {
   gap: var(--space-2);
   color: var(--on-bar-muted);
   font-size: var(--text-sm);
+  white-space: nowrap;
 }
 
-/* Only the header's own buttons. The About dialog renders inside the topbar
- * in the DOM (the top layer is visual), so a descendant selector would repaint
- * its Close button as well. */
-.topbar-actions > .btn {
-  border-color: var(--on-bar-muted);
-  background: transparent;
-  color: var(--on-bar);
-}
-
-.topbar-actions > .btn:hover {
-  border-color: var(--on-bar);
-  background: transparent;
-  color: var(--on-bar);
-}
-
-.topbar .segmented-label {
-  font-size: var(--text-caption);
-  color: var(--on-bar-muted);
+.local-note svg {
+  flex: none;
+  color: var(--accent);
 }
 
 .main-tabs {
@@ -84,6 +76,12 @@ body {
   flex-direction: column;
   flex: 1;
   min-height: 0;
+}
+
+/* The toolbar sits under the header and aligns its content to the same 1160px column. */
+.toolbar {
+  min-height: 3.5rem;
+  padding: var(--space-2) max(var(--space-8), calc((100% - var(--content-max)) / 2));
 }
 
 .toolbar .tabs-list {
@@ -117,13 +115,14 @@ body {
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-6) var(--space-12);
+  padding: var(--space-8) var(--space-8) var(--space-16);
 }
 
 @media (max-width: 720px) {
   .topbar { flex-wrap: wrap; padding: var(--space-3) var(--space-4); }
   .topbar-actions { width: 100%; margin-left: 0; justify-content: space-between; }
-  .content { padding: var(--space-4) var(--space-4) var(--space-10); }
+  .toolbar { padding: var(--space-2) var(--space-4); }
+  .content { padding: var(--space-5) var(--space-4) var(--space-12); }
 }
 
 .loading {
@@ -138,13 +137,18 @@ body {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  margin-bottom: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  background: var(--raised);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  background: var(--well);
   border: var(--border-width) solid var(--border);
-  border-left: var(--rule-width) solid var(--accent);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xl);
   color: var(--ink);
+}
+
+.preview-banner svg {
+  flex: none;
+  margin-top: 0.125rem;
+  color: var(--accent);
 }
 
 .preview-banner p {
@@ -199,7 +203,8 @@ body {
 
 .disk-figures {
   color: var(--muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -213,7 +218,7 @@ body {
 
 .tiles.figures {
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .tile .label {
@@ -237,7 +242,7 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-4);
-  margin: var(--space-8) 0 var(--space-3);
+  margin: var(--space-10) 0 var(--space-4);
 }
 
 .section-head h2 {
@@ -245,31 +250,41 @@ body {
 }
 
 .section-head p {
-  margin: var(--space-1) 0 0;
-  color: var(--muted);
+  margin: var(--space-2) 0 0;
+  color: var(--body);
   font-size: var(--text-sm);
 }
 
+/* Cards, as on hardenburgh.me: rounded-xl, hairline border, soft surface, no shadow. */
 .insights {
-  border-top: var(--rule-width) solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--space-5);
+  align-items: start;
 }
 
 .insight {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
   gap: var(--space-2) var(--space-5);
-  padding: var(--space-5) 0;
-  border-bottom: var(--border-width) solid var(--border);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-xl);
 }
 
 .insight h3 {
-  font-size: var(--text-section);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
 }
 
 .insight p {
   margin: var(--space-1) 0 0;
-  color: var(--muted);
+  max-width: none;
+  color: var(--body);
   font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
 }
 
 .insight-figure {
@@ -278,8 +293,11 @@ body {
 }
 
 .insight-figure .value {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
 }
 
 .insight-figure .sub {
@@ -289,7 +307,7 @@ body {
 
 .insight .meter {
   grid-column: 1 / -1;
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
 }
 
 .insight .insight-actions {
@@ -308,7 +326,7 @@ body {
 /* --- control rows --------------------------------------------------------- */
 
 .control-group {
-  margin-top: var(--space-8);
+  margin-top: var(--space-10);
 }
 
 .control-group h2 {
@@ -316,18 +334,25 @@ body {
 }
 
 .control-group .group-note {
-  margin: var(--space-1) 0 var(--space-3);
-  color: var(--muted);
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--body);
   font-size: var(--text-sm);
 }
 
+/* The controls are a rounded-xl card list, divided by hairlines. */
 .control-list {
-  border-top: var(--rule-width) solid var(--ink);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-xl);
 }
 
 .tweak {
-  padding: var(--space-4) 0;
-  border-bottom: var(--border-width) solid var(--border);
+  padding: var(--space-5);
+  border-bottom: var(--border-width) solid var(--border-soft);
+}
+
+.tweak:last-child {
+  border-bottom: 0;
 }
 
 .control-row {
@@ -335,8 +360,8 @@ body {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-3) var(--space-5);
   align-items: center;
-  padding: var(--space-4) 0;
-  border-bottom: var(--border-width) solid var(--border);
+  padding: var(--space-5);
+  border-bottom: var(--border-width) solid var(--border-soft);
 }
 
 .control-field {
@@ -359,6 +384,7 @@ body {
 .control-field > [data-slot="field-description"] {
   grid-area: desc;
   max-width: 62ch;
+  color: var(--body);
 }
 
 .control-field > [data-slot="switch"] {
@@ -377,7 +403,8 @@ body {
 
 .state-word {
   color: var(--muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
 
@@ -391,6 +418,34 @@ body {
   white-space: nowrap;
 }
 
+.tweak-detail {
+  margin-top: var(--space-4);
+}
+
+.tweak-detail [data-slot="collapsible-trigger"] {
+  gap: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.tweak-detail [data-slot="collapsible-trigger"]:hover {
+  color: var(--ink);
+}
+
+.tech-detail {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.tech-detail > p {
+  margin: 0;
+  color: var(--body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
 @media (max-width: 720px) {
   .control-row { grid-template-columns: 1fr; }
   .control-actions { justify-content: flex-start; }
@@ -398,17 +453,18 @@ body {
 
 /* --- status and risk ------------------------------------------------------ */
 
+/* Rounded-md metadata tags, matching the site's project tags. */
 .risk {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0 var(--space-2);
-  min-height: 1.625rem;
+  padding: 0.125rem var(--space-2);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
+  border-radius: var(--radius);
+  background: var(--well);
   color: var(--ink);
   font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -418,15 +474,14 @@ body {
 }
 
 .risk[data-tone="positive"] svg { color: var(--positive); }
-.risk[data-tone="warning"] { border-color: var(--border-strong); }
 .risk[data-tone="warning"] svg { color: var(--warning); }
-/* The riskiest setting is the one filled pill, not a red one. */
+/* The riskiest setting is the one filled tag, not a red one. */
 .risk[data-tone="negative"] {
   background: var(--negative);
   border-color: var(--negative);
-  color: var(--on-accent);
+  color: var(--on-negative);
 }
-.risk[data-tone="negative"] svg { color: var(--on-accent); }
+.risk[data-tone="negative"] svg { color: var(--on-negative); }
 
 .status-line {
   display: inline-flex;
@@ -447,11 +502,12 @@ body {
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--raised);
+  border-radius: var(--radius-lg);
+  background: var(--well);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
+  line-height: var(--leading-snug);
   overflow-wrap: anywhere;
 }
 
@@ -473,7 +529,7 @@ body {
 }
 
 .diff {
-  border-top: var(--border-width) solid var(--border);
+  border-top: var(--border-width) solid var(--border-soft);
   font-size: var(--text-sm);
 }
 
@@ -482,7 +538,7 @@ body {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-4);
   padding: var(--space-2) 0;
-  border-bottom: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border-soft);
 }
 
 .diff-where {
@@ -507,7 +563,7 @@ body {
 
 .drawer .body p {
   margin: var(--space-1) 0 0;
-  color: var(--muted);
+  color: var(--body);
   font-size: var(--text-sm);
 }
 
@@ -519,6 +575,9 @@ body {
 
 .table-scroll {
   overflow-x: auto;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-xl);
 }
 
 .table td .btn {
@@ -527,6 +586,9 @@ body {
 
 .table .time {
   color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -570,7 +632,7 @@ body {
   width: 8rem;
   height: 8rem;
   margin-top: var(--space-2);
-  border-radius: var(--radius-sm);
+  object-fit: contain;
 }
 
 .about-text {
@@ -592,7 +654,7 @@ body {
 .about-copy {
   margin: 0;
   max-width: 36ch;
-  color: var(--muted);
+  color: var(--body);
   font-size: var(--text-sm);
 }
 

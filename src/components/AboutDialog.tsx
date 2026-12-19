@@ -8,11 +8,11 @@ import {
   DialogTrigger,
 } from "@ui-sdk/react/dialog"
 import { Info, ShieldCheck } from "lucide-react"
-import shipMark from "../assets/ship-mark.png"
+import shipMark from "../assets/ship.svg"
 
-// The header shows the detailed ship at 40 px, where its silhouette still reads.
-// Windows icon frames at 48 px and below use the simplified small-frame ship, and
-// the About dialog gives the artwork a surface where it can breathe.
+// The header and About dialog show the actual old-world ship from the TOpSide
+// card on hardenburgh.me. Windows icon frames at 48 px and below use the
+// simplified small-frame master; larger frames use the detailed one.
 export function AboutDialog() {
   return (
     <Dialog>

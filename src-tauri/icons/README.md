@@ -7,9 +7,11 @@
 | 256, 64 | `source.png` — the old-world ship in full detail |
 | 48, 32, 24, 16 | `source-mark.png` — the ship simplified for small frames |
 
-The ship comes from the TOpSide card on hardenburgh.me, adapted to the warm palette:
-paper sails and waves, a sand hull and pennant, ink ground, and the paper frame. Both
-masters are 1024 px and full-bleed ink.
+The ship is the artwork from the Projects > TOpSide card on hardenburgh.me, kept in the
+site's own cool-paper palette: `#FAF8F5` sails, `#DED6CA` hull, `#2563EB` blue details and
+waves, `#181615` ink, on a `#F5F1EB` rounded tile with a `#DFD8CE` hairline edge. Both masters
+are 1024 px and rendered directly from `src/assets/ship.svg` (copied to `docs/ship.svg`) by
+resvg; nothing is redrawn by hand.
 
 Regenerate the desktop assets from the master with:
 

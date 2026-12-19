@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/ship-mark.png" alt="TOpSide mark: an old-world sailing ship in paper and sand on ink, inside a paper-outlined ink square" width="128">
+  <img src="docs/ship-mark.png" alt="TOpSide mark: an old-world sailing ship with blue details on a cool-paper rounded tile" width="128">
 </p>
 
 # TOpSide
@@ -94,7 +94,7 @@ TOpSide/
 ├─ src/                         React interface
 │  ├─ components/               controls, diff view, dialog, cards
 │  ├─ lib/                      catalog types, IPC wrappers, demo data, agent bridge
-│  ├─ styles/                   warm-paper tokens, base, ui-sdk and app styles
+│  ├─ styles/                   hardenburgh.me tokens, base, ui-sdk and app styles
 │  └─ views/                    Overview, Controls, Startup, Updates, History
 ├─ src-tauri/
 │  ├─ src/
@@ -108,7 +108,7 @@ TOpSide/
 └─ .github/workflows/release.yml
 ```
 
-The interface follows the warm-paper design system in [docs/design-system.md](docs/design-system.md), modelled on [hardenburgh.me](https://hardenburgh.me). The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
+The interface follows the [hardenburgh.me](https://hardenburgh.me) design system — cool paper, ink and blue, recorded in [docs/design-system.md](docs/design-system.md). The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
 
 ## Add a tweak
 

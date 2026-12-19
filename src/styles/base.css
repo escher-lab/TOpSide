@@ -1,13 +1,13 @@
-/* Warm paper — base layer and components (second edition, 2026-10-16).
+/* hardenburgh.me design system — base layer and components (second edition, 2026-12-19).
  * Requires tokens.css to be loaded first.
  *
- * Three ideas run through it:
- *  - Figure and ground: ink on warm paper, an ink bar at the top, and emphasis by contrast
- *    or by the one accent, never by decoration.
- *  - Shapes that tile: tiles share their dividing lines (.tiles), like a regular division of
- *    the plane: no gaps, no floating cards, no shadows on things that sit on the page.
- *  - Data first: figures in tiles, a control strip for what a page shows, dense tables with
- *    an ink rule at the head.
+ * Three ideas run through it, matching the reference site:
+ *  - Figure and ground: ink on cool paper, translucent header chrome, and one
+ *    blue accent for action, selection and focus. Nothing decorative borrows it.
+ *  - Rounded cards over a quiet page: hairline borders, rounded-xl panels, and
+ *    shadows only on things that float above the page.
+ *  - Data first: figures and metadata in mono with tabular numerals, labels in
+ *    DM Sans, headings in Plus Jakarta Sans.
  */
 
 *,
@@ -16,7 +16,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Warm scrollbars; inherited by the pane and every table that scrolls. */
+  /* Cool scrollbars; inherited by the pane and every table that scrolls. */
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
@@ -57,8 +57,7 @@ code, kbd, samp, pre, time {
   font-variant-numeric: tabular-nums;
 }
 
-/* Figures line up in columns and never shift width as they change: the text face's own
- * tabular figures, so money doesn't look like code. */
+/* Figures line up in columns and never shift width as they change. */
 .num, td.num, th.num {
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -68,10 +67,10 @@ code, kbd, samp, pre, time {
  * users always do. This is the single most important accessibility rule here. */
 :focus { outline: none; }
 :focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  /* No border-radius here: the ring follows the control's own corner, so a pill stays a
-   * pill and a tile keeps its cut corner while focused. */
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  /* The outline follows the control's own corner, so a rounded button or a tag
+   * keeps its radius while focused, and forced colours keep a native outline. */
 }
 
 .sr-only {
@@ -84,17 +83,18 @@ code, kbd, samp, pre, time {
 }
 
 /* The first tab stop: it jumps the keyboard past the bar and the tabs to the page's own
- * content. Off-screen until focused, then an ordinary ink control. */
+ * content. Off-screen until focused, then an ordinary blue control. */
 .skip-link {
   position: fixed;
   top: var(--space-3);
   left: var(--space-3);
   z-index: 40;
   padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid var(--accent);
+  border: var(--border-width) solid var(--accent-fill);
   border-radius: var(--radius);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
+  font-size: var(--text-sm);
   font-weight: var(--weight-strong);
   text-decoration: none;
   transform: translateY(calc(-100% - var(--space-4)));
@@ -103,7 +103,6 @@ code, kbd, samp, pre, time {
   transform: none;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -138,7 +137,7 @@ code, kbd, samp, pre, time {
   gap: var(--space-3) var(--space-6);
   margin-bottom: var(--space-6);
 }
-.page-head p { margin: var(--space-1) 0 0; color: var(--muted); }
+.page-head p { margin: var(--space-2) 0 0; color: var(--body); }
 
 /* A group of tiles or rows under its name, with a count or note beside it. */
 .group-head { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-8) 0 var(--space-3); }
@@ -154,35 +153,62 @@ code, kbd, samp, pre, time {
   gap: var(--space-2);
   min-height: var(--control-h);
   padding: 0 var(--space-4);
-  border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--radius);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
+  font-size: var(--text-sm);
   font-weight: var(--weight-strong);
   text-decoration: none;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out);
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
-.btn:hover { background: var(--raised); color: var(--ink); }
+.btn:hover { background: var(--hover); color: var(--ink); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: var(--on-accent);
 }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); color: var(--on-accent); }
+
+/* The site's header call to action: ink filled in light, paper filled in dark. */
+.btn-contrast {
+  background: var(--contrast-bg);
+  border-color: var(--contrast-bg);
+  color: var(--contrast-fg);
+}
+.btn-contrast:hover { background: var(--contrast-hover); border-color: var(--contrast-hover); color: var(--contrast-fg); }
 
 .btn-ghost { background: transparent; border-color: transparent; }
-.btn-ghost:hover { background: var(--raised); }
+.btn-ghost:hover { background: var(--hover); }
 
 .btn-danger { color: var(--negative); border-color: var(--negative); }
 .btn-danger:hover { background: var(--negative-soft); color: var(--negative); }
 
-.btn-sm { min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--text-sm); }
+/* Small utility buttons, like the site's chip buttons: rounded-md on a well. */
+.btn-sm {
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-3);
+  border-color: var(--border);
+  border-radius: var(--radius);
+  background: var(--well);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+.btn-sm:hover { background: var(--raised); }
+.btn-primary.btn-sm { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.btn-primary.btn-sm:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
+.btn-contrast.btn-sm { background: var(--contrast-bg); border-color: var(--contrast-bg); color: var(--contrast-fg); }
+.btn-contrast.btn-sm:hover { background: var(--contrast-hover); border-color: var(--contrast-hover); }
+.btn-ghost.btn-sm { background: transparent; border-color: transparent; }
+.btn-ghost.btn-sm:hover { background: var(--hover); }
+
 .btn-lg { min-height: var(--control-h-lg); padding: 0 var(--space-5); }
 
 /* An icon-only control still needs a full-size hit area. */
@@ -200,7 +226,7 @@ input[type="date"], input[type="password"], input[type="url"], select, textarea 
   min-height: var(--control-h);
   padding: 0 var(--space-3);
   border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -208,65 +234,68 @@ input[type="date"], input[type="password"], input[type="url"], select, textarea 
 
 textarea { padding: var(--space-2) var(--space-3); line-height: var(--leading-normal); }
 input::placeholder, textarea::placeholder { color: var(--faint); }
-input:disabled, select:disabled, textarea:disabled { background: var(--raised); color: var(--muted); }
+input:disabled, select:disabled, textarea:disabled { background: var(--well); color: var(--muted); }
 
-/* A choice of a few, side by side: a period, a view. The chosen one takes the accent.
- * Mark it with aria-pressed (buttons) or aria-checked (radios). */
+/* The site's segmented control: a rounded-lg well holding rounded-md pills; the chosen one
+ * is a raised paper pill. Mark it with aria-pressed (buttons) or aria-checked (radios). */
 .segmented {
   display: inline-flex;
-  border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--well);
 }
 .segmented > * {
   display: inline-flex;
   align-items: center;
-  min-height: calc(var(--control-h) - 2px);
-  padding: 0 var(--space-4);
+  min-height: calc(var(--control-h-sm) - 2px);
+  padding: 0 var(--space-3);
   border: 0;
-  border-left: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.segmented > :first-child { border-left: 0; }
-.segmented > :hover { background: var(--raised); color: var(--ink); }
+.segmented > :hover { color: var(--ink); }
 .segmented > [aria-pressed="true"],
 .segmented > [aria-checked="true"],
 .segmented > [aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: var(--weight-strong);
+  background: var(--selected);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
 }
-.segmented > :focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 0; }
+.segmented > :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* What a page shows, set in one strip above it: search, filters, a period, its actions. */
+/* What a page shows, set in one strip above it: a rounded-xl panel with a quiet well. */
 .control-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--raised);
+  padding: var(--space-4);
+  background: var(--surface);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-xl);
 }
 .control-strip .grow { flex: 1; }
 .control-strip .label { font-weight: var(--weight-normal); color: var(--muted); }
 
 /* --- tabs ---------------------------------------------------------------------- */
 
-/* A section's own pages, side by side, the current one underlined in the accent. */
+/* A section's own pages, side by side, the current one marked by a 2px blue underline. */
 .tabs-line {
   display: flex;
   align-items: stretch;
   gap: var(--space-6);
-  border-bottom: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border-soft);
 }
 .tabs-line > a,
 .tabs-line > button {
@@ -279,13 +308,15 @@ input:disabled, select:disabled, textarea:disabled { background: var(--raised); 
   background: none;
   color: var(--muted);
   font: inherit;
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   text-decoration: none;
   cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 .tabs-line > :hover { color: var(--ink); }
 .tabs-line > [aria-current="page"],
-.tabs-line > [aria-selected="true"] { color: var(--accent); font-weight: var(--weight-strong); }
+.tabs-line > [aria-selected="true"] { color: var(--ink); font-weight: var(--weight-strong); }
 .tabs-line > [aria-current="page"]::after,
 .tabs-line > [aria-selected="true"]::after {
   content: "";
@@ -297,18 +328,19 @@ input:disabled, select:disabled, textarea:disabled { background: var(--raised); 
 
 /* --- containers ------------------------------------------------------------ */
 
+/* Rounded-xl cards with a hairline edge and no shadow on the page, as on the site. */
 .card {
   background: var(--surface);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-xl);
   padding: var(--space-5);
 }
 
 .panel {
   background: var(--surface);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius);
-  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
 }
 
 .panel > h2, .panel > h3 { margin-bottom: var(--space-1); }
@@ -316,41 +348,47 @@ input:disabled, select:disabled, textarea:disabled { background: var(--raised); 
 
 /* --- figures: tiles that share their lines ---------------------------------- */
 
-/* A tile shows one figure: its name, the figure, a line about it, and perhaps a trend.
- * In .tiles they fit together like a tessellation: each tile draws all four sides and
- * overlaps its neighbours by one line, so every division is a single hairline and a short
- * last row leaves no line running on into empty space. */
+/* A tile shows one figure: its label, the mono figure, and a line about it.
+ * In .tiles they fit together like a tessellation: each tile draws its sides and
+ * overlaps its neighbours by one hairline, so every division is a single line. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   padding: 0 var(--border-width) var(--border-width) 0;
 }
-.tiles > * { border: var(--border-width) solid var(--border); margin: 0 calc(-1 * var(--border-width)) calc(-1 * var(--border-width)) 0; }
+.tiles > * { border: var(--border-width) solid var(--border-soft); margin: 0 calc(-1 * var(--border-width)) calc(-1 * var(--border-width)) 0; }
 
 .tile {
   display: grid;
   align-content: start;
   gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  background: var(--surface);
+  padding: var(--space-5);
+  background: transparent;
   color: var(--ink);
   text-decoration: none;
 }
+.tile .label {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-normal);
+}
 .tile .value {
+  font-family: var(--font-mono);
   font-size: var(--text-2xl);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
 }
 .tile .sub { color: var(--muted); font-size: var(--text-sm); }
 .tile .spark { display: block; margin-top: var(--space-2); color: var(--accent); }
-a.tile:hover { background: var(--raised); color: var(--ink); }
+a.tile { transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+a.tile:hover { background: var(--hover); color: var(--ink); }
 a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; }
 
-/* A thin bar for progress through something (lessons started, a goal). */
-.meter { height: 6px; margin-top: var(--space-3); background: var(--surface); border-radius: var(--radius-pill); overflow: hidden; }
+/* A thin bar for progress through something (a drive filling up). */
+.meter { height: 6px; margin-top: var(--space-3); background: var(--well); border-radius: var(--radius-pill); overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
 
 /* --- dense data table -------------------------------------------------------- */
@@ -363,25 +401,25 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   z-index: 1;
   background: var(--surface);
   text-align: left;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   color: var(--muted);
-  border-top: var(--rule-width) solid var(--ink);
-  border-bottom: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border-soft);
   white-space: nowrap;
 }
 .table th.num { text-align: right; }
 
 .table td {
-  padding: var(--space-3);
-  border-bottom: var(--border-width) solid var(--border);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-soft);
   vertical-align: middle;
 }
+.table tbody tr:last-child td { border-bottom: 0; }
 
-.table tbody tr:hover td { background: var(--surface); }
+.table tbody tr:hover td { background: var(--hover); }
 .table tbody tr[aria-selected="true"] td { background: var(--accent-soft); }
-.table tr.total td { font-weight: var(--weight-strong); border-top: var(--border-width) solid var(--ink); }
+.table tr.total td { font-weight: var(--weight-strong); border-top: var(--border-width) solid var(--border-strong); }
 
 /* Rows in a virtualised list are fixed-height; keep this in sync with the
  * row height the virtualiser is told to use, or scrolling will drift. */
@@ -389,22 +427,23 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
 
 /* --- pills and status --------------------------------------------------------- */
 
+/* Small metadata tags follow the site's rounded-md chips. */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   padding: 0.125rem var(--space-2);
-  border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
   font-size: var(--text-caption);
-  color: var(--muted);
-  background: var(--surface);
+  font-weight: var(--weight-medium);
+  color: var(--body);
+  background: var(--well);
   white-space: nowrap;
 }
 
 /* Status ALWAYS carries an icon and a word. The palette has no red or green:
- * severity is a tone of ink (quiet, medium, strongest) plus the icon and the word.
- * Never ship a bare coloured dot. */
+ * quiet ink for safe, blue for attention, filled ink for the riskiest. Never a bare dot. */
 .status { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
 .status-positive { color: var(--positive); }
 .status-negative { color: var(--negative); }
@@ -414,13 +453,13 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   display: flex;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: var(--border-width) solid;
-  border-radius: var(--radius);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
   font-size: var(--text-sm);
 }
-.banner-negative { background: var(--negative-soft); border-color: var(--negative); border-left-width: var(--rule-width); color: var(--ink); }
-.banner-warning  { background: var(--warning-soft);  border-color: var(--border-strong); color: var(--ink); }
-.banner-positive { background: var(--positive-soft); border-color: var(--positive); color: var(--ink); }
+.banner-negative { background: var(--negative-soft); border-color: var(--border-strong); color: var(--ink); }
+.banner-warning  { background: var(--warning-soft);  border-color: var(--border); color: var(--ink); }
+.banner-positive { background: var(--positive-soft); border-color: var(--border); color: var(--ink); }
 
 /* --- app shell ------------------------------------------------------------------ */
 
@@ -428,18 +467,19 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
  * minimum, a long list grows the page instead, and anything that scrolls itself (a virtual list) never engages. */
 .app { display: flex; flex-direction: column; height: 100vh; }
 
-/* The ink bar: the app's name and its sections, figure on ground. */
+/* The sticky translucent header, as on hardenburgh.me: page tone over blur, hairline edge. */
 .topbar {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: var(--space-5);
   flex: none;
   min-height: 3.5rem;
-  padding: 0 var(--space-5);
-  background: var(--bar);
+  padding: 0 max(var(--space-8), calc((100% - var(--content-max)) / 2));
+  background: var(--bar-translucent);
   color: var(--on-bar);
-  /* In dark mode the bar and the page are the same ink; this line keeps the header's edge. */
-  border-bottom: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border-soft);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .shell { flex: 1; min-height: 0; display: flex; }
@@ -454,7 +494,7 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
 }
 
 /* The head of a sidebar: the section's name and a line about it. */
-.sidebar-head { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: var(--border-width) solid var(--border); margin-bottom: var(--space-2); }
+.sidebar-head { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: var(--border-width) solid var(--border-soft); margin-bottom: var(--space-2); }
 .sidebar-head h2 { font-size: var(--text-xl); }
 .sidebar-head p { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--muted); }
 .sidebar h3 { margin: var(--space-4) var(--space-5) var(--space-2); font-size: var(--text-sm); color: var(--muted); }
@@ -471,7 +511,7 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   color: var(--ink);
   text-decoration: none;
 }
-.nav-item:hover { background: var(--raised); color: var(--ink); }
+.nav-item:hover { background: var(--hover); color: var(--ink); }
 .nav-item[aria-current="page"], .nav-item[aria-current="true"] {
   background: var(--accent-soft);
   border-left-color: var(--accent);
@@ -488,8 +528,8 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   align-items: center;
   flex: none;
   padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-  border-bottom: var(--border-width) solid var(--border);
+  background: var(--bar);
+  border-bottom: var(--border-width) solid var(--border-soft);
 }
 
 /* --- drawer ----------------------------------------------------------------------- */
@@ -509,7 +549,7 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   width: 30rem;
   max-width: 92vw;
   height: 100%;
-  background: var(--surface);
+  background: var(--dialog);
   border-left: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-md);
 }
@@ -522,8 +562,8 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   gap: var(--space-2);
   padding: var(--space-4) var(--space-5);
 }
-.drawer > header { justify-content: space-between; border-bottom: var(--border-width) solid var(--border); }
-.drawer > footer { border-top: var(--border-width) solid var(--border); }
+.drawer > header { justify-content: space-between; border-bottom: var(--border-width) solid var(--border-soft); }
+.drawer > footer { border-top: var(--border-width) solid var(--border-soft); }
 
 .drawer > .body {
   flex: 1;
@@ -548,7 +588,7 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
 
 /* Tumbling blocks: an old geometric pattern of cubes that tile the plane, the system's one
  * ornament, drawn in hairline at low strength. Only where a page has nothing to show yet,
- * never behind content. Its lines take --border-strong, so it suits both modes. */
+ * never behind content. Its colour is the site's Escher divider hairline. */
 .pattern-blocks { position: relative; isolation: isolate; }
 .pattern-blocks::before {
   content: "";
@@ -556,19 +596,20 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--border-strong);
-  opacity: 0.22;
+  background: var(--ornament);
+  opacity: 0.55;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M14 0 28 8.08 14 16.17 0 8.08Z M0 8.08v16.17l14 8.08V16.17 M28 8.08v16.17l-14 8.08 M14 32.33V48.5 M0 24.25v16.17L14 48.5 M28 24.25v16.17L14 48.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 28px 48.5px;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M14 0 28 8.08 14 16.17 0 8.08Z M0 8.08v16.17l14 8.08V16.17 M28 8.08v16.17l-14 8.08 M14 32.33V48.5 M0 24.25v16.17L14 48.5 M28 24.25v16.17L14 48.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 28px 48.5px;
 }
 
 @media (forced-colors: active) {
-  /* The OS replaces the warm palette with system colours. Keep the things that relied on
-   * author colour working: focus, the header boundary and the meter's fill. */
+  /* The OS replaces the cool palette with system colours. Keep the things that relied on
+   * author colour working: focus, the header boundary and the meter's fill. The important
+   * wins over any component's layered ring so focus is never invisible. */
   :focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: 2px;
-    box-shadow: none;
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
   }
 
   .topbar { border-bottom: var(--border-width) solid CanvasText; }

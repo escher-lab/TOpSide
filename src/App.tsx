@@ -40,7 +40,7 @@ import {
 import type { AppTab } from "./lib/tabs"
 import { tabLabels } from "./lib/tabs"
 import type { DetailLevel, HistoryEntry, Tweak, TweakState } from "./lib/types"
-import shipMark from "./assets/ship-mark.png"
+import shipMark from "./assets/ship.svg"
 import { AboutDialog } from "./components/AboutDialog"
 import {
   ConfirmChangeDialog,

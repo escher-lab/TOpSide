@@ -230,7 +230,7 @@ export function OverviewView({
       </div>
 
       {events.length === 0 ? (
-        <div className="empty">
+        <div className="empty pattern-blocks">
           <h3>No recent events</h3>
           <p>Windows has not recorded a warning or error in the last day.</p>
         </div>

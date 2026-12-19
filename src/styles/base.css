@@ -574,4 +574,6 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   .topbar { border-bottom: var(--border-width) solid CanvasText; }
   .meter { border: var(--border-width) solid CanvasText; }
   .meter > i { background: Highlight; forced-color-adjust: none; }
+  /* The ornament carries no meaning; drop it rather than let the OS paint a solid block. */
+  .pattern-blocks::before { display: none; }
 }

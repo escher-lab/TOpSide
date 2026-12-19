@@ -106,7 +106,7 @@ Three families, each with one job. No others, and no weights beyond 400, 500, 60
 | --- | --- | --- |
 | `--font-display` | Plus Jakarta Sans 700 | page titles, section titles, the brand, dialog titles |
 | `--font-sans` | Inter 400/500/600 | body, labels, controls, tables |
-| `--font-mono` | IBM Plex Mono 400 | registry paths, commands, times, build numbers |
+| `--font-mono` | IBM Plex Mono 500 | registry paths, commands, times, build numbers |
 
 The reference uses DM Sans for body; TOpSide uses Inter so UI text stays crisp at 13–14 px in
 a WebView. That is the one family substitution.
@@ -265,10 +265,10 @@ The confirm dialog is part of the system, not a screen: its confirm button carri
 ## 11. The ornament
 
 There is exactly one: **tumbling blocks**, a rhombus tiling that reads as cubes. It is drawn in
-hairline at 22% strength, as a masked background, and it appears only where a page has nothing
-to show yet — never behind content, never as a border, never as a divider. It is
-`aria-hidden` by being a pseudo-element, and it disappears under forced colours because it
-carries no meaning.
+hairline at 22% strength, as a masked background behind `.empty`, and it appears only where a
+page has nothing to show yet — never behind real content, never as a border, never as a
+divider. Every empty state carries the `.pattern-blocks` class. It is `aria-hidden` by being a
+pseudo-element, and it is hidden under forced colours because it carries no meaning.
 
 The reference site separates sections with tessellated hairline dividers. TOpSide does not:
 a desktop pane repeats sections constantly, and a divider at every one would become noise.

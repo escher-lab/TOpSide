@@ -60,7 +60,7 @@ export function UpdatesView() {
           )}
 
           {data.status === "ok" && data.updates.length === 0 && (
-            <div className="empty">
+            <div className="empty pattern-blocks">
               <h3>Everything looks up to date</h3>
               <p>winget did not find an installed app with a newer version.</p>
             </div>

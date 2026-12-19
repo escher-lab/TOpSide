@@ -61,7 +61,7 @@ export function HistoryView({
       )}
 
       {data && data.length === 0 && (
-        <div className="empty">
+        <div className="empty pattern-blocks">
           <h3>No changes yet</h3>
           <p>
             Apply a control and it appears here with the exact registry values

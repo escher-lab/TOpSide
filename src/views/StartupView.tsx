@@ -46,7 +46,7 @@ export function StartupView() {
       )}
 
       {data && data.length === 0 && (
-        <div className="empty">
+        <div className="empty pattern-blocks">
           <h3>Nothing starts with Windows</h3>
           <p>Windows did not report any startup entries for this account.</p>
         </div>

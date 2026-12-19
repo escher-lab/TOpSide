@@ -214,7 +214,7 @@ The top bar is three zones, in this order:
 
 | Zone | Content | Rule |
 | --- | --- | --- |
-| Brand | rope mark at 40 px, `TOpSide`, `Windows 11 companion` | one unit; the mark is decorative (`alt=""`) |
+| Brand | ship mark at 40 px, `TOpSide`, `Windows 11 companion` | one unit; the mark is decorative (`alt=""`) |
 | Spacer | — | the middle belongs to nothing; no nav here |
 | Actions | `Local only`, Refresh, About | right-aligned; buttons use the bar's own colours |
 

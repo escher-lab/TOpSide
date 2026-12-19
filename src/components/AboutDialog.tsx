@@ -8,11 +8,11 @@ import {
   DialogTrigger,
 } from "@ui-sdk/react/dialog"
 import { Info, ShieldCheck } from "lucide-react"
-import ropeMark from "../assets/rope-mark.png"
+import shipMark from "../assets/ship-mark.png"
 
-// The header shows the rope at 40 px, where the knot still reads as an emblem.
-// Windows icon frames at 48 px and below keep the mono glyph, and the About
-// dialog gives the rope a surface where it can breathe.
+// The header shows the detailed ship at 40 px, where its silhouette still reads.
+// Windows icon frames at 48 px and below use the simplified small-frame ship, and
+// the About dialog gives the artwork a surface where it can breathe.
 export function AboutDialog() {
   return (
     <Dialog>
@@ -24,7 +24,7 @@ export function AboutDialog() {
       <DialogContent className="about-dialog">
         <img
           className="about-mark"
-          src={ropeMark}
+          src={shipMark}
           alt=""
           width={128}
           height={128}

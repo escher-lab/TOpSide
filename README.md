@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/rope-mark.png" alt="TOpSide mark: a paper Ts above a sand rope knot forming OS, inside a paper-outlined ink square" width="128">
+  <img src="docs/ship-mark.png" alt="TOpSide mark: an old-world sailing ship in paper and sand on ink, inside a paper-outlined ink square" width="128">
 </p>
 
 # TOpSide

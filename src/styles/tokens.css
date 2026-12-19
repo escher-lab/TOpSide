@@ -103,6 +103,7 @@
   --weight-bold: 700;         /* display headings */
 
   --measure: 68ch;            /* max line length for prose */
+  --tracking-display: -0.01em; /* display headings: optically tight, never tracked out */
 
   /* --- space (4px grid) --------------------------------------------------- */
   --space-1: 0.25rem;
@@ -114,6 +115,11 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+
+  /* --- layout ------------------------------------------------------------- */
+  /* The pane inside the window is centred and capped; a wider window gets margin, not a
+   * longer line. */
+  --content-max: 74rem;
 
   /* --- shape and line ----------------------------------------------------- */
   /* Precise, as if cut: small corners, hairlines, and one heavier rule in ink to head a

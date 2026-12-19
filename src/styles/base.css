@@ -35,7 +35,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   line-height: var(--leading-tight);
   font-weight: var(--weight-bold);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--text-h1); }
@@ -43,12 +44,18 @@ h2 { font-size: var(--text-h2); }
 h3 { font-size: var(--text-h3); }
 h4 { font-size: var(--text-base); }
 
-p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); text-wrap: pretty; }
 
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { color: var(--accent-hover); }
 
-code, kbd, samp, pre, time { font-family: var(--font-mono); font-size: 0.9375em; }
+/* Technical detail keeps tabular figures, so a build number or a path does not shift the
+ * line it sits on. */
+code, kbd, samp, pre, time {
+  font-family: var(--font-mono);
+  font-size: 0.9375em;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Figures line up in columns and never shift width as they change: the text face's own
  * tabular figures, so money doesn't look like code. */
@@ -63,7 +70,8 @@ code, kbd, samp, pre, time { font-family: var(--font-mono); font-size: 0.9375em;
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
+  /* No border-radius here: the ring follows the control's own corner, so a pill stays a
+   * pill and a tile keeps its cut corner while focused. */
 }
 
 .sr-only {
@@ -75,9 +83,34 @@ code, kbd, samp, pre, time { font-family: var(--font-mono); font-size: 0.9375em;
   white-space: nowrap;
 }
 
+/* The first tab stop: it jumps the keyboard past the bar and the tabs to the page's own
+ * content. Off-screen until focused, then an ordinary ink control. */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 40;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -308,7 +341,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--raised); 
   font-size: var(--text-2xl);
   font-weight: var(--weight-strong);
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
 }
 .tile .sub { color: var(--muted); font-size: var(--text-sm); }

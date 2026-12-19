@@ -90,7 +90,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ```text
 TOpSide/
 ├─ catalog/                     tweak catalog and JSON Schema, shared by both sides
-├─ docs/                        README screenshot and the original specification
+├─ docs/                        README screenshot, design system and the original specification
 ├─ src/                         React interface
 │  ├─ components/               controls, diff view, dialog, cards
 │  ├─ lib/                      catalog types, IPC wrappers, demo data, agent bridge
@@ -108,7 +108,7 @@ TOpSide/
 └─ .github/workflows/release.yml
 ```
 
-The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
+The interface follows the warm-paper design system in [docs/design-system.md](docs/design-system.md), modelled on [hardenburgh.me](https://hardenburgh.me). The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
 
 ## Add a tweak
 

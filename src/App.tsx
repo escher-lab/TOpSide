@@ -181,6 +181,9 @@ export function App() {
   return (
     <>
       <div className="app">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <header className="topbar">
           <div className="brand">
             <img
@@ -241,7 +244,7 @@ export function App() {
           </div>
 
           <div className="content-scroll">
-            <main className="content">
+            <main className="content" id="main" tabIndex={-1}>
               {preview && (
                 <div className="preview-banner" role="status">
                   <Info size={18} aria-hidden="true" />

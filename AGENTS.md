@@ -13,7 +13,7 @@ A local-only Windows 11+ companion: a plain-English health view, transparent con
 - Apply and undo go through `ConfirmChangeDialog`. Its confirm button carries `data-agent-confirm`, so an agent can prepare a change but a person must approve it.
 - The UI is built only with ui-sdk. Do not add a second component library, and do not hand-roll popups, focus management, or ARIA. Style from `data-slot` and state attributes.
 - `src/lib/demo.ts` supplies the browser-preview backend. Keep it in step with the IPC types so `npm run dev` still works without Tauri.
-- The design system is Nordic Light's structure with the warm-neutral palette: tokens in `src/styles/tokens.css`, ink on warm paper, one ink accent. Type is Plus Jakarta Sans for display, Inter for body and UI, and IBM Plex Mono for technical detail, all bundled through `@fontsource`. Import order in `src/styles/global.css` is tokens, base, ui-sdk, app.
+- The design system is documented in `docs/design-system.md` (modelled on hardenburgh.me, with the warm-neutral palette): tokens in `src/styles/tokens.css`, ink on warm paper, one ink accent. Type is Plus Jakarta Sans for display, Inter for body and UI, and IBM Plex Mono for technical detail, all bundled through `@fontsource`. Import order in `src/styles/global.css` is tokens, base, ui-sdk, app.
 - The agent bridge lives in `src/lib/agent.ts` and is imported before React renders. Keep the `data-agent-confirm` gate and the agent test.
 
 ## Commands
@@ -38,7 +38,7 @@ npm run tauri build         # MSI and NSIS installers
 ## Layout
 
 - `catalog/` — tweak definitions and schema.
-- `docs/` — README screenshot and the original product specification.
+- `docs/` — README screenshot, the design system, and the original product specification.
 - `src/` — React interface; `components/`, `views/`, `lib/`, `styles/`, `test/`.
 - `src-tauri/src/` — `catalog.rs`, `registry.rs`, `history.rs`, `diagnostics.rs`, `commands.rs`, `lib.rs`.
 - `.opencode/skills/` — app-local procedures; the tweak-adding procedure lives in `add-tweak`.
@@ -46,6 +46,7 @@ npm run tauri build         # MSI and NSIS installers
 ## Rules
 
 - Add a tweak by following `.opencode/skills/add-tweak/SKILL.md`; do not hand-edit the Rust side.
+- Follow `docs/design-system.md` for anything visual, and update it in the same commit as the code. Add a token rather than a literal value; never weaken the focus ring, forced-colours rules, reduced-motion rule, or 44 px targets.
 - Keep plain-English copy specific: name the effect, not the mechanism. Put the mechanism in `technical`.
 - A new tweak needs a `defaultEnabled` value, a risk level, and a test proving the schema and the elevation rule still hold.
 - Do not weaken the confirm dialog, the history record, or the id-only IPC boundary for convenience.

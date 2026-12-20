@@ -82,10 +82,11 @@
   --ornament: #D2C9BC;        /* Escher divider hairline from hardenburgh.me */
 
   /* --- type ------------------------------------------------------------- */
-  /* Bundled with the app, never fetched: Plus Jakarta Sans for display,
-   * DM Sans for body and UI, IBM Plex Mono for figures and technical detail. */
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Bundled with the app, never fetched: the same Google Fonts variable files
+   * hardenburgh.me loads (DM Sans with its opsz axis, Plus Jakarta Sans with
+   * its wght axis), plus IBM Plex Mono's latin 400/500. */
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* 16px base. 12px is the caption size used by hardenburgh.me metadata. */
@@ -96,15 +97,21 @@
   --text-xl: 1.25rem;          /* 20px */
   --text-2xl: 1.5rem;          /* 24px: metric-strip figures */
   --text-3xl: 1.875rem;        /* 30px */
-  --text-h1: clamp(2.25rem, 1.9rem + 1.3vw, 3.5rem);      /* 36-56px */
-  --text-h2: clamp(1.875rem, 1.7rem + 0.6vw, 2.25rem);    /* 30-36px */
-  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18-20px */
+  --text-h1: 2.25rem;          /* 36px: tailwind text-4xl on the site */
+  --text-h2: 1.875rem;         /* 30px: tailwind text-3xl on the site */
+  --text-h3: 1.25rem;          /* 20px: tailwind text-xl card headings */
   --text-section: var(--text-xl);
 
+  /* Line heights measured on hardenburgh.me: body 16/24, prose 14/22.75,
+   * h2 36/40, controls 14/20, metadata 12/16, figures 24/32. */
+  --leading-hero: 1.08;
   --leading-tight: 1.2;
   --leading-snug: 1.4;
-  --leading-normal: 1.6;
-  --leading-relaxed: 1.75;
+  --leading-ui: 1.4286;
+  --leading-caption: 1.3333;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-figure: 1.3333;
 
   --weight-normal: 400;
   --weight-medium: 500;
@@ -157,6 +164,21 @@
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Tailwind breakpoints from hardenburgh.me: h1 36 -> 48 at 640 -> 56 at 1024,
+ * h2 30 -> 36 at 640. */
+@media (min-width: 640px) {
+  :root {
+    --text-h1: 3rem;
+    --text-h2: 2.25rem;
+    --leading-tight: 1.111;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --text-h1: 3.5rem;
+  }
 }
 
 /* Dark mode follows Windows; charcoal ground, paper text, blue accent. */

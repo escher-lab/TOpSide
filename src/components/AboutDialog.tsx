@@ -16,7 +16,7 @@ import shipMark from "../assets/ship.svg"
 export function AboutDialog() {
   return (
     <Dialog>
-      <DialogTrigger className="btn btn-sm" aria-label="About TOpSide">
+      <DialogTrigger className="btn btn-contrast" aria-label="About TOpSide">
         <Info size={15} aria-hidden="true" />
         About
       </DialogTrigger>

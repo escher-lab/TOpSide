@@ -117,15 +117,19 @@ non-text affordance. It is never used for text or borders.
 ## 3. Type
 
 Three families, each with one job. No others, and no weights beyond 400, 500, 600 and 700.
-All three are bundled with the app through `@fontsource`; nothing is fetched at runtime.
+All three are bundled with the app and nothing is fetched at runtime. DM Sans and Plus
+Jakarta Sans use the `@fontsource-variable` files that are byte-identical to the Google
+Fonts variable files on hardenburgh.me (DM Sans `opsz` 9–40 and `wght` 100–1000; Plus
+Jakarta Sans `wght` 200–800), not static 9 pt instances. IBM Plex Mono uses the latin
+400/500 static files, which match the site byte for byte.
 
 | Token | Family | Job |
 | --- | --- | --- |
-| `--font-display` | Plus Jakarta Sans 600/700 | page titles, section titles, the brand, dialog titles |
-| `--font-sans` | DM Sans 400/500/600 | body, labels, controls, tables |
+| `--font-display` | Plus Jakarta Sans Variable 600/700 | page titles, section titles, the brand, dialog titles |
+| `--font-sans` | DM Sans Variable 400/500/600 | body, labels, controls, tables |
 | `--font-mono` | IBM Plex Mono 400/500 | tile figures, registry paths, commands, times, build numbers |
 
-Scale:
+Scale, following the site's Tailwind breakpoints:
 
 | Token | Size | Use |
 | --- | --- | --- |
@@ -136,18 +140,24 @@ Scale:
 | `--text-xl` | 20 px | insight figures and section titles (`--text-section`) |
 | `--text-2xl` | 24 px | tile figures |
 | `--text-3xl` | 30 px | reserved |
-| `--text-h1` | clamp 36–56 px | page titles |
-| `--text-h2` | clamp 30–36 px | section titles on larger screens |
-| `--text-h3` | clamp 18–20 px | sub-headings |
+| `--text-h1` | 36 → 48 → 56 px | page titles at 640 and 1024 px widths |
+| `--text-h2` | 30 → 36 px | page and section titles on larger screens |
+| `--text-h3` | 20 px | sub-headings, section titles inside a page |
 
 Setting rules:
 
 - Headings use Plus Jakarta Sans bold with `--tracking-display` (−0.025em) and
   `text-wrap: balance`. Prose gets `text-wrap: pretty`.
+- Line heights are the site's measured values: body 16/24 (`--leading-normal` 1.5),
+  long prose 14/22.75 (`--leading-relaxed` 1.625), controls 14/20 (`--leading-ui`),
+  captions and metadata 12/16 (`--leading-caption`), figures 24/32
+  (`--leading-figure`). Headings are 1.08 for h1, 1.111 for h2 on desktop (1.2 at the
+  30 px step) and 1.4 for h3 and section titles.
+- Tabs and nav use 14 px medium; the chosen one is ink with the 2 px blue underline,
+  not bolder type.
 - Prose stops at `--measure` (68ch). Tables and figures never wrap for the sake of a measure.
 - Figures use mono with `font-variant-numeric: tabular-nums` and tight tracking, so a value
   does not change width as it changes.
-- Body line height is 1.6; headings 1.2; supporting text 1.4; long technical prose 1.75.
 - Sentence case everywhere. No tracked capitals, no all-caps labels.
 - 12 px is the floor for dense metadata and technical detail; do not shrink page copy below
   14 px to fit a control — let the control wrap.
@@ -337,7 +347,7 @@ A component that cannot follow these rules is not ready, however good it looks.
 | Reference | TOpSide |
 | --- | --- |
 | cool paper `#FAF8F5`, ink `#181615`, blue `#2563EB` | used directly, with charcoal dark mode |
-| Plus Jakarta Sans display, DM Sans body/UI, IBM Plex Mono technical | used directly; all bundled locally |
+| Plus Jakarta Sans Variable display, DM Sans Variable body/UI, IBM Plex Mono technical | same Google Fonts files bundled locally; measured sizes and line heights |
 | rounded-xl cards with hairline borders and no shadow | kept |
 | rounded-md tags and segmented items on a rounded-lg well, raised selected pill | kept |
 | sticky translucent header with backdrop blur and hairline edge | kept |

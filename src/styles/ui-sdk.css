@@ -484,11 +484,13 @@ input[data-slot="number-input-control"] {
   background: none;
   color: var(--muted);
   font: inherit;
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  line-height: var(--leading-ui);
   cursor: pointer;
 }
 [data-slot="tabs-tab"]:hover { color: var(--ink); }
-[data-slot="tabs-tab"][data-selected] { color: var(--ink); font-weight: var(--weight-strong); }
+[data-slot="tabs-tab"][data-selected] { color: var(--ink); font-weight: var(--weight-medium); }
 [data-slot="tabs-tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 [data-slot="tabs-tab"][data-disabled] { color: var(--faint); cursor: default; }
 /* The underline is drawn on the chosen tab, so a TabsIndicator part isn't needed: leave it out. */
@@ -522,6 +524,7 @@ input[data-slot="number-input-control"] {
   font: inherit;
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
+  line-height: var(--leading-caption);
   white-space: nowrap;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
@@ -692,7 +695,7 @@ input:is([data-slot="input"], [data-slot="password-input-control"], [data-slot="
 
 [data-slot="field"] { display: grid; gap: var(--space-1); }
 :is([data-slot="field-label"], [data-slot="label"], [data-slot="field-legend"], [data-slot="autocomplete-label"]) { color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-strong); }
-[data-slot="field-description"] { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+[data-slot="field-description"] { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
 [data-slot="field-error"] { margin: 0; color: var(--negative); font-size: var(--text-sm); }
 
 /* A Button without .btn takes the .btn look; give it .btn-primary and the rest as usual. */
@@ -829,7 +832,7 @@ input:is([data-slot="input"], [data-slot="password-input-control"], [data-slot="
   border-radius: var(--radius-pill);
   background: var(--raised);
   font-size: var(--text-sm);
-  line-height: 1.6;
+  line-height: var(--leading-normal);
   vertical-align: baseline;
 }
 [data-slot="token-input-host"][data-selected] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }

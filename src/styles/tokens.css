@@ -48,10 +48,9 @@
   --accent-soft: #E8EFFD;     /* blue at low strength for selections */
   --on-accent: #FFFFFF;       /* 5.17 on accent-fill, 6.70 on hover */
 
-  /* The one high-contrast call to action, as in the site's header. */
+  /* Inverted ink/paper surface for tooltips, taken from the site's header CTA. */
   --contrast-bg: #181615;
   --contrast-fg: #FAF8F5;
-  --contrast-hover: #302B28;
 
   /* --- meaning --------------------------------------------------------- */
   /* Status always carries an icon and a word. Safe stays quiet, attention is
@@ -218,7 +217,6 @@
 
     --contrast-bg: #F5F1EB;
     --contrast-fg: #181615;   /* 16.03 on contrast-bg */
-    --contrast-hover: #E2DBD1;
 
     --positive: #A89E95;      /* 7.11 on ground, 6.65 on surface */
     --positive-soft: #26221F;
@@ -284,7 +282,6 @@
 
   --contrast-bg: #F5F1EB;
   --contrast-fg: #181615;
-  --contrast-hover: #E2DBD1;
 
   --positive: #A89E95;
   --positive-soft: #26221F;

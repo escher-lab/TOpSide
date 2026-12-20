@@ -178,14 +178,6 @@ code, kbd, samp, pre, time {
 }
 .btn-primary:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); color: var(--on-accent); }
 
-/* The site's header call to action: ink filled in light, paper filled in dark. */
-.btn-contrast {
-  background: var(--contrast-bg);
-  border-color: var(--contrast-bg);
-  color: var(--contrast-fg);
-}
-.btn-contrast:hover { background: var(--contrast-hover); border-color: var(--contrast-hover); color: var(--contrast-fg); }
-
 .btn-ghost { background: transparent; border-color: transparent; }
 .btn-ghost:hover { background: var(--hover); }
 
@@ -206,8 +198,6 @@ code, kbd, samp, pre, time {
 .btn-sm:hover { background: var(--raised); }
 .btn-primary.btn-sm { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
 .btn-primary.btn-sm:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
-.btn-contrast.btn-sm { background: var(--contrast-bg); border-color: var(--contrast-bg); color: var(--contrast-fg); }
-.btn-contrast.btn-sm:hover { background: var(--contrast-hover); border-color: var(--contrast-hover); }
 .btn-ghost.btn-sm { background: transparent; border-color: transparent; }
 .btn-ghost.btn-sm:hover { background: var(--hover); }
 

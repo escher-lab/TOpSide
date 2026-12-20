@@ -70,8 +70,8 @@ Cool neutrals, two modes, one blue accent.
 | `--accent-fill` | `#2563EB` | `#2563EB` | filled controls with white text |
 | `--accent-soft` | `#E8EFFD` | `rgba(96,165,250,0.16)` | quiet selection tint |
 | `--on-accent` | `#FFFFFF` | `#FFFFFF` | text on a filled accent control |
-| `--contrast-bg` | `#181615` | `#F5F1EB` | the site's header call to action |
-| `--contrast-fg` | `#FAF8F5` | `#181615` | text on the contrast button |
+| `--contrast-bg` | `#181615` | `#F5F1EB` | inverted tooltip surface, from the site's header CTA |
+| `--contrast-fg` | `#FAF8F5` | `#181615` | text on the inverted tooltip surface |
 | `--bar` | `#FAF8F5` | `#141211` | the sticky header (90% over blur) |
 | `--on-bar` | `#181615` | `#F5F1EB` | text on the header |
 | `--on-bar-muted` | `#5E5650` | `#A89E95` | supporting text on the header |
@@ -291,7 +291,7 @@ row. Never put a page-level action inside a section.
 | `.panel` / `.card` | a bounded block on the page | rounded-xl, hairline border, no shadow |
 | `.segmented` / `[data-slot="segmented-control"]` | the site's segmented control | rounded-lg `--well` track, rounded-md items, chosen item raised `--selected` with `--shadow-sm` |
 | `.tabs-line` / `[data-slot="tabs-list"]` | underlined page tabs | hairline bottom rule, 2 px `--accent` underline on the active tab |
-| `.btn` / `.btn-primary` / `.btn-contrast` / `.btn-sm` | buttons | rounded-lg outline button; primary is filled blue with white text; contrast is the site's ink/paper header CTA; `.btn-sm` is a rounded-md utility button on `--well` |
+| `.btn` / `.btn-primary` / `.btn-sm` | buttons | rounded-lg outline button; primary is filled blue with white text; `.btn-sm` is a rounded-md utility button on `--well` |
 | `.drawer` | detail that slides over the pane | shadow allowed; header and footer fixed, body scrolls |
 | dialog | a decision that needs approval | rounded-xl, shadow allowed; one primary action |
 | toast | confirmation of something that happened | icon plus word; never the only record |

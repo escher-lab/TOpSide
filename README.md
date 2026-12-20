@@ -43,13 +43,13 @@ The release workflow signs the installers when a signing certificate is configur
 Each release includes a `SHA256SUMS.txt` file. Use the file name from the release you downloaded:
 
 ```powershell
-Get-FileHash .\TOpSide_0.1.2_x64_en-US.msi -Algorithm SHA256
+Get-FileHash .\TOpSide_0.1.3_x64_en-US.msi -Algorithm SHA256
 ```
 
 The hash must match the line for that file. If you have the [GitHub CLI](https://cli.github.com/), you can also check the build provenance:
 
 ```powershell
-gh attestation verify .\TOpSide_0.1.2_x64_en-US.msi --repo escher-lab/TOpSide
+gh attestation verify .\TOpSide_0.1.3_x64_en-US.msi --repo escher-lab/TOpSide
 ```
 
 If Windows shows “Windows protected your PC,” choose **More info** and then **Run anyway** only after the hash matches.

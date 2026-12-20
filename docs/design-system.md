@@ -257,7 +257,7 @@ three zones, in this order:
 | --- | --- | --- |
 | Brand | ship mark at 40 px, `TOpSide`, `Windows 11 companion` | one unit; the mark is decorative (`alt=""`) |
 | Spacer | — | the middle belongs to nothing; no nav here |
-| Actions | `Local only`, Refresh, About | right-aligned; utility buttons use rounded-md; About uses the site's contrast button |
+| Actions | `Local only`, Refresh, About | right-aligned; all actions use the quiet rounded-md utility button on `--well`, as on the site |
 
 Navigation lives one row below, in the toolbar: the section tabs on the left as a
 `tabs-line` list (14 px medium labels, 2 px blue underline under the active tab, hairline
@@ -351,7 +351,7 @@ A component that cannot follow these rules is not ready, however good it looks.
 | rounded-xl cards with hairline borders and no shadow | kept |
 | rounded-md tags and segmented items on a rounded-lg well, raised selected pill | kept |
 | sticky translucent header with backdrop blur and hairline edge | kept |
-| contrast header CTA (ink in light, paper in dark) | kept for the About action |
+| quiet utility button (the site's Site chip) | used for Refresh and About |
 | underlined tab row with hairline track | kept in the toolbar |
 | 1160 px centred column | kept as `--content-max` |
 | 2 px blue outline focus ring | kept as the single focus treatment |

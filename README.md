@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/ship-mark.png" alt="TOpSide mark: an old-world sailing ship with blue details on a cool-paper rounded tile" width="128">
+  <img src="docs/ship-mark.png" alt="TOpSide mark: an old-world sailing ship with blue details on a warm-paper rounded tile" width="128">
 </p>
 
 # TOpSide
@@ -43,13 +43,13 @@ The release workflow signs the installers when a signing certificate is configur
 Each release includes a `SHA256SUMS.txt` file. Use the file name from the release you downloaded:
 
 ```powershell
-Get-FileHash .\TOpSide_0.1.3_x64_en-US.msi -Algorithm SHA256
+Get-FileHash .\TOpSide_0.2.0_x64_en-US.msi -Algorithm SHA256
 ```
 
 The hash must match the line for that file. If you have the [GitHub CLI](https://cli.github.com/), you can also check the build provenance:
 
 ```powershell
-gh attestation verify .\TOpSide_0.1.3_x64_en-US.msi --repo escher-lab/TOpSide
+gh attestation verify .\TOpSide_0.2.0_x64_en-US.msi --repo escher-lab/TOpSide
 ```
 
 If Windows shows “Windows protected your PC,” choose **More info** and then **Run anyway** only after the hash matches.
@@ -94,7 +94,7 @@ TOpSide/
 ├─ src/                         React interface
 │  ├─ components/               controls, diff view, dialog, cards
 │  ├─ lib/                      catalog types, IPC wrappers, demo data, agent bridge
-│  ├─ styles/                   hardenburgh.me tokens, base, ui-sdk and app styles
+│  ├─ styles/                   warm editorial tokens, base, ui-sdk and app styles
 │  └─ views/                    Overview, Controls, Startup, Updates, History
 ├─ src-tauri/
 │  ├─ src/
@@ -108,7 +108,7 @@ TOpSide/
 └─ .github/workflows/release.yml
 ```
 
-The interface follows the [hardenburgh.me](https://hardenburgh.me) design system — cool paper, ink and blue, recorded in [docs/design-system.md](docs/design-system.md). The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
+The interface follows a warm-paper, light-only editorial design system — warm paper `#FAF8F5`, stone `#F1ECE4`, ink `#181615`, one blue accent `#2563EB`, hairline borders and locally bundled type — recorded in [docs/design-system.md](docs/design-system.md). The original product specification and phase plan live in [docs/specification.md](docs/specification.md).
 
 ## Add a tweak
 

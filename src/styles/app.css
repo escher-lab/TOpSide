@@ -1,4 +1,4 @@
-/* TOpSide — app layout on top of the hardenburgh.me tokens. Colours come from tokens.css only. */
+/* TOpSide - app layout on top of the warm editorial tokens. Colours come from tokens.css only. */
 
 /* The window never scrolls; only the pane inside it does. `100vh` inside a WebView can
  * include the window frame, which leaves a second scrollbar beside the pane's own. */
@@ -40,14 +40,14 @@ body {
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-normal);
-  color: var(--on-bar);
+  color: var(--text-primary);
 }
 
 .brand-sub {
   margin: 0;
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
-  color: var(--on-bar-muted);
+  color: var(--text-muted);
 }
 
 .topbar-actions {
@@ -61,7 +61,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--on-bar-muted);
+  color: var(--text-muted);
   font-size: var(--text-sm);
   white-space: nowrap;
 }
@@ -94,12 +94,13 @@ body {
 
 .detail-field {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: var(--space-3);
 }
 
 .detail-field [data-slot="field-label"] {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-normal);
   line-height: var(--leading-ui);
@@ -131,7 +132,7 @@ body {
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-8) 0;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .preview-banner {
@@ -140,10 +141,10 @@ body {
   gap: var(--space-3);
   margin-bottom: var(--space-6);
   padding: var(--space-4);
-  background: var(--well);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-surface);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .preview-banner svg {
@@ -199,11 +200,11 @@ body {
 
 .disk-name svg {
   flex: none;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .disk-figures {
-  color: var(--muted);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
@@ -225,14 +226,14 @@ body {
 .tile .label {
   font-size: var(--text-sm);
   font-weight: var(--weight-normal);
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .tile .figure-note {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--ink);
+  color: var(--text-primary);
   font-size: var(--text-sm);
 }
 
@@ -243,7 +244,9 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-4);
-  margin: var(--space-10) 0 var(--space-4);
+  margin: var(--space-10) 0 var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--border-subtle);
 }
 
 .section-head h2 {
@@ -253,12 +256,12 @@ body {
 
 .section-head p {
   margin: var(--space-2) 0 0;
-  color: var(--body);
+  color: var(--text-body);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
 }
 
-/* Cards, as on hardenburgh.me: rounded-xl, hairline border, soft surface, no shadow. */
+/* Overview cards: paper background, default border, rounded-xl, no shadow. */
 .insights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
@@ -272,10 +275,12 @@ body {
   align-content: start;
   gap: var(--space-2) var(--space-5);
   padding: var(--space-5) var(--space-5) var(--space-6);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-page);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
+  transition: border-color var(--dur-base) var(--ease-out);
 }
+.insight:hover { border-color: var(--border-hover); }
 
 .insight h3 {
   font-size: var(--text-lg);
@@ -286,7 +291,7 @@ body {
 .insight p {
   margin: var(--space-1) 0 0;
   max-width: none;
-  color: var(--body);
+  color: var(--text-body);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
 }
@@ -305,7 +310,7 @@ body {
 }
 
 .insight-figure .sub {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: var(--text-sm);
 }
 
@@ -331,6 +336,13 @@ body {
 
 .control-group {
   margin-top: var(--space-10);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+.control-group:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .control-group h2 {
@@ -340,21 +352,21 @@ body {
 
 .control-group .group-note {
   margin: var(--space-1) 0 var(--space-4);
-  color: var(--body);
+  color: var(--text-body);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
 }
 
-/* The controls are a rounded-xl card list, divided by hairlines. */
+/* The controls are a rounded-xl paper card list, divided by hairlines. */
 .control-list {
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-page);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
 }
 
 .tweak {
   padding: var(--space-5);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
 
 .tweak:last-child {
@@ -367,7 +379,7 @@ body {
   gap: var(--space-3) var(--space-5);
   align-items: center;
   padding: var(--space-5);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
 
 .control-field {
@@ -390,7 +402,7 @@ body {
 .control-field > [data-slot="field-description"] {
   grid-area: desc;
   max-width: 62ch;
-  color: var(--body);
+  color: var(--text-body);
   line-height: var(--leading-relaxed);
 }
 
@@ -409,7 +421,7 @@ body {
 }
 
 .state-word {
-  color: var(--muted);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
@@ -432,13 +444,13 @@ body {
 
 .tweak-detail [data-slot="collapsible-trigger"] {
   gap: var(--space-1);
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
 }
 
 .tweak-detail [data-slot="collapsible-trigger"]:hover {
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .tech-detail {
@@ -449,7 +461,7 @@ body {
 
 .tech-detail > p {
   margin: 0;
-  color: var(--body);
+  color: var(--text-body);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
 }
@@ -461,16 +473,17 @@ body {
 
 /* --- status and risk ------------------------------------------------------ */
 
-/* Rounded-md metadata tags, matching the site's project tags. */
+/* Metadata tags: transparent, hairline-bordered, 6px radius, 12px medium. */
 .risk {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   padding: 0.125rem var(--space-2);
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius);
-  background: var(--well);
-  color: var(--ink);
+  background: transparent;
+  color: var(--text-body);
+  box-shadow: var(--shadow-tag);
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
   line-height: var(--leading-caption);
@@ -481,38 +494,39 @@ body {
   flex: none;
 }
 
-.risk[data-tone="positive"] svg { color: var(--positive); }
-.risk[data-tone="warning"] svg { color: var(--warning); }
+.risk[data-tone="positive"] svg { color: var(--status-positive); }
+.risk[data-tone="warning"] svg { color: var(--status-warning); }
 /* The riskiest setting is the one filled tag, not a red one. */
 .risk[data-tone="negative"] {
-  background: var(--negative);
-  border-color: var(--negative);
-  color: var(--on-negative);
+  background: var(--status-negative);
+  border-color: var(--status-negative);
+  color: var(--status-on-negative);
 }
-.risk[data-tone="negative"] svg { color: var(--on-negative); }
+.risk[data-tone="negative"] svg { color: var(--status-on-negative); }
 
 .status-line {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--ink);
+  color: var(--text-primary);
   font-size: var(--text-sm);
 }
 
 .status-line svg { flex: none; }
-.status-line[data-tone="positive"] svg { color: var(--positive); }
-.status-line[data-tone="warning"] svg { color: var(--warning); }
-.status-line[data-tone="negative"] svg { color: var(--negative); }
+.status-line[data-tone="positive"] svg { color: var(--status-positive); }
+.status-line[data-tone="warning"] svg { color: var(--status-warning); }
+.status-line[data-tone="negative"] svg { color: var(--status-negative); }
 
 /* --- technical detail ----------------------------------------------------- */
 
+/* Technical and diff detail use the stone surface. */
 .tech-path {
   margin: 0;
   padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--well);
-  color: var(--ink);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   line-height: var(--leading-snug);
@@ -528,7 +542,7 @@ body {
 }
 
 .kv dt {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .kv dd {
@@ -536,8 +550,13 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Before/after diff: a stone panel with internal hairline dividers. */
 .diff {
-  border-top: var(--border-width) solid var(--border-soft);
+  display: grid;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
   font-size: var(--text-sm);
 }
 
@@ -545,9 +564,10 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-4);
-  padding: var(--space-2) 0;
-  border-bottom: var(--border-width) solid var(--border-soft);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
+.diff-row:last-child { border-bottom: 0; }
 
 .diff-where {
   font-family: var(--font-mono);
@@ -571,7 +591,7 @@ body {
 
 .drawer .body p {
   margin: var(--space-1) 0 0;
-  color: var(--body);
+  color: var(--text-body);
   font-size: var(--text-sm);
 }
 
@@ -583,8 +603,8 @@ body {
 
 .table-scroll {
   overflow-x: auto;
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-page);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
 }
 
@@ -593,7 +613,7 @@ body {
 }
 
 .table .time {
-  color: var(--muted);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
@@ -609,13 +629,13 @@ body {
   display: block;
   max-width: 34rem;
   overflow-wrap: anywhere;
-  color: var(--muted);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
 }
 
 .package-id {
-  color: var(--muted);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
 }
@@ -656,13 +676,14 @@ body {
 }
 
 .about-dialog [data-slot="dialog-description"] {
+  color: var(--text-muted);
   font-size: var(--text-sm);
 }
 
 .about-copy {
   margin: 0;
   max-width: 36ch;
-  color: var(--body);
+  color: var(--text-body);
   font-size: var(--text-sm);
 }
 
@@ -705,7 +726,7 @@ body {
   display: block;
 }
 
-[data-slot="toast"][data-type="success"] > [data-show="success"] { color: var(--positive); }
+[data-slot="toast"][data-type="success"] > [data-show="success"] { color: var(--status-positive); }
 [data-slot="toast"][data-type="info"] > [data-show="info"] { color: var(--accent); }
-[data-slot="toast"][data-type="warning"] > [data-show="warning"] { color: var(--warning); }
-[data-slot="toast"][data-type="error"] > [data-show="error"] { color: var(--negative); }
+[data-slot="toast"][data-type="warning"] > [data-show="warning"] { color: var(--status-warning); }
+[data-slot="toast"][data-type="error"] > [data-show="error"] { color: var(--status-negative); }

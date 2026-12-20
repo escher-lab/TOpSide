@@ -9,14 +9,6 @@
     .ship-blue-soft { fill: rgba(37, 99, 235, 0.2); stroke: #2563EB; }
     .ship-hull { fill: #DED6CA; }
     .ship-wave { stroke: #2563EB; }
-    @media (prefers-color-scheme: dark) {
-      .ship-ink { stroke: #F5F1EB; }
-      .ship-sail { fill: #1C1917; }
-      .ship-blue { fill: rgba(96, 165, 250, 0.25); stroke: #60A5FA; }
-      .ship-blue-soft { fill: rgba(96, 165, 250, 0.2); stroke: #60A5FA; }
-      .ship-hull { fill: #2B2623; }
-      .ship-wave { stroke: #60A5FA; }
-    }
   </style>
   <g
     fill="none"

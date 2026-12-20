@@ -1,108 +1,85 @@
-/* hardenburgh.me design system — tokens
+/* TOpSide design system - warm editorial, light only
  *
- * The cool-paper palette, type roles, radii and control conventions are taken
- * from hardenburgh.me (https://github.com/escher-lab/hardenburgh): paper
- * #FAF8F5, ink #181615, blue #2563EB, DM Sans for body, Plus Jakarta Sans for
- * display, IBM Plex Mono for figures and technical detail. Dark mode is
- * charcoal #141211 with #F5F1EB text.
+ * A Swiss-minimal broadsheet: warm paper, ink, hairlines and one restrained
+ * blue accent. There is no dark mode and no prefers-color-scheme override.
+ * The app runs offline, so every font below is bundled with the application.
  *
- * The app runs on Windows for hours, so focus, target sizes and state colours
- * stay at least as strong as the site's: every text pair below was measured.
+ * Text pairs were measured, not chosen by eye:
+ *   primary on page 17.01, primary on surface 15.34
+ *   body on page 10.08, body on surface 9.09
+ *   muted on page 6.78, muted on surface 6.11
+ *   white on accent 5.17
  */
 
 :root {
   color-scheme: light;
 
-  /* --- surfaces ------------------------------------------------------- */
-  --ground: #FAF8F5;          /* the page */
-  --surface: #F5F1EB;         /* cards and panels: #F1ECE4 at 60% over paper */
-  --raised: #E7E0D5;          /* utility-button and control hover */
-  --hover: #EFEAE2;           /* quiet hover on rows and ghost controls */
-  --well: #F1ECE4;            /* segmented tracks, utility buttons, inputs, wells */
-  --selected: #FAF8F5;        /* the chosen segment on a well */
-  --dialog: #FAF8F5;          /* dialogs and popups sit on the page tone */
-  --border: #DFD8CE;          /* card and panel edge */
-  --border-soft: #E5DFD7;     /* hairline dividers */
-  --border-strong: #D8D0C5;   /* utility edges and inset lines */
-  --card-hover-border: #BEB5A9; /* card border on hover */
-  --overlay: rgba(20, 18, 17, 0.60);
+  /* --- colour: the requested system tokens ---------------------------- */
+  --bg-page: #FAF8F5;
+  --bg-surface: #F1ECE4;
+  --bg-surface-hover: #E7E0D5;
 
-  /* The sticky header follows the page tone, translucent over scrolling content. */
-  --bar: #FAF8F5;
+  --border-subtle: #E5DFD7;
+  --border-default: #DFD8CE;
+  --border-strong: #D8D0C5;
+  --border-hover: #BEB5A9;
+
+  --text-primary: #181615;
+  --text-primary-hover: #302B28;
+  --text-body: #433D39;
+  --text-muted: #5E5650;
+  --text-separator: #8A8077;
+
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-border-hover: rgba(37, 99, 235, 0.45);
+
+  --modal-backdrop: rgba(0, 0, 0, 0.60);
+  --white: #FFFFFF;
+
+  /* Supporting tones derived from the palette, never used for body copy. */
+  --accent-soft: rgba(37, 99, 235, 0.10);
   --bar-translucent: rgba(250, 248, 245, 0.90);
-  --on-bar: #181615;
-  --on-bar-muted: #5E5650;
-
-  /* --- ink ------------------------------------------------------------- */
-  --ink: #181615;             /* 17.01 on paper, 16.03 on surface */
-  --body: #433D39;            /* 10.08 on paper, 9.50 on surface */
-  --muted: #5E5650;           /* 6.78 on paper, 6.39 on surface */
-  --faint: #8A8077;           /* 3.65 on paper: supporting marks only */
-
-  /* --- accent ---------------------------------------------------------- */
-  /* Primary blue from hardenburgh.me: links, focus, chosen tabs and filled buttons. */
-  --accent: #2563EB;          /* 4.88 on paper, 4.59 on surface */
-  --accent-hover: #1D4ED8;    /* 6.70 on paper */
-  --accent-fill: #2563EB;     /* filled controls, with white text below */
-  --accent-fill-hover: #1D4ED8;
-  --accent-soft: #E8EFFD;     /* blue at low strength for selections */
-  --on-accent: #FFFFFF;       /* 5.17 on accent-fill, 6.70 on hover */
-
-  /* Inverted ink/paper surface for tooltips, taken from the site's header CTA. */
-  --contrast-bg: #181615;
-  --contrast-fg: #FAF8F5;
-
-  /* --- meaning --------------------------------------------------------- */
-  /* Status always carries an icon and a word. Safe stays quiet, attention is
-   * blue, and the riskiest pill is filled ink, never colour alone. */
-  --positive: #5E5650;        /* 6.78 on paper, 6.39 on surface */
-  --positive-soft: #F1ECE4;
-  --warning: #2563EB;         /* 4.88 on paper, 4.59 on surface */
-  --warning-soft: #E8EFFD;
-  --negative: #181615;        /* 17.01 on paper; paper text on it */
-  --negative-soft: #EDE8E0;
-  --on-negative: #FAF8F5;
-
-  /* --- chart series ---------------------------------------------------- */
-  --chart-1: #2563EB;
-  --chart-2: #60A5FA;
-  --chart-3: #181615;
-  --chart-4: #5E5650;
-  --chart-5: #D8D0C5;
-  --chart-6: #1D4ED8;
-  --chart-7: #8A8077;
-  --chart-8: #433D39;
-  --chart-grid: #E5DFD7;
-  --chart-axis: #8A8077;
-
-  /* --- scrollbar and ornament ------------------------------------------ */
   --scrollbar-thumb: #A89E95;
-  --scrollbar-track: #F1ECE4;
-  --ornament: #D2C9BC;        /* Escher divider hairline from hardenburgh.me */
+  --scrollbar-track: var(--bg-surface);
+  --ornament: #D2C9BC;
 
-  /* --- type ------------------------------------------------------------- */
-  /* Bundled with the app, never fetched: the same Google Fonts variable files
-   * hardenburgh.me loads (DM Sans with its opsz axis, Plus Jakarta Sans with
-   * its wght axis), plus IBM Plex Mono's latin 400/500. */
+  /* Status never relies on colour alone; it always carries an icon and a word. */
+  --status-positive: var(--text-muted);
+  --status-warning: var(--accent);
+  --status-negative: var(--text-primary);
+  --status-on-negative: var(--bg-page);
+
+  /* Chart series, if a view grows one. */
+  --chart-1: var(--accent);
+  --chart-2: #60A5FA;
+  --chart-3: var(--text-primary);
+  --chart-4: var(--text-muted);
+  --chart-5: var(--border-strong);
+  --chart-6: var(--accent-hover);
+  --chart-7: var(--text-separator);
+  --chart-8: var(--text-body);
+  --chart-grid: var(--border-subtle);
+  --chart-axis: var(--text-separator);
+
+  /* --- type ----------------------------------------------------------- */
+  /* Bundled locally with @fontsource-variable and @fontsource. */
   --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* 16px base. 12px is the caption size used by hardenburgh.me metadata. */
   --text-caption: 0.75rem;     /* 12px */
   --text-sm: 0.875rem;         /* 14px */
   --text-base: 1rem;           /* 16px */
   --text-lg: 1.125rem;         /* 18px */
   --text-xl: 1.25rem;          /* 20px */
-  --text-2xl: 1.5rem;          /* 24px: metric-strip figures */
+  --text-2xl: 1.5rem;          /* 24px */
   --text-3xl: 1.875rem;        /* 30px */
-  --text-h1: 2.25rem;          /* 36px: tailwind text-4xl on the site */
-  --text-h2: 1.875rem;         /* 30px: tailwind text-3xl on the site */
-  --text-h3: 1.25rem;          /* 20px: tailwind text-xl card headings */
+  --text-h1: 2.25rem;          /* 36px */
+  --text-h2: 1.875rem;         /* 30px */
+  --text-h3: 1.25rem;          /* 20px */
   --text-section: var(--text-xl);
 
-  /* Line heights measured on hardenburgh.me: body 16/24, prose 14/22.75,
-   * h2 36/40, controls 14/20, metadata 12/16, figures 24/32. */
   --leading-hero: 1.08;
   --leading-tight: 1.2;
   --leading-snug: 1.4;
@@ -118,9 +95,9 @@
   --weight-bold: 700;
 
   --measure: 68ch;
-  --tracking-display: -0.025em; /* Tailwind tracking-tight, as on hardenburgh.me */
+  --tracking-display: -0.025em;
 
-  /* --- space (4px grid) --------------------------------------------------- */
+  /* --- space (4px grid) ------------------------------------------------ */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -132,41 +109,40 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* --- layout ------------------------------------------------------------- */
-  --content-max: 72.5rem;      /* hardenburgh.me's 1160px column */
+  /* --- layout ---------------------------------------------------------- */
+  --content-max: 72.5rem;
 
-  /* --- shape and line ----------------------------------------------------- */
+  /* --- shape and line -------------------------------------------------- */
   --radius-sm: 0.25rem;        /* 4px */
-  --radius: 0.375rem;          /* 6px: rounded-md, tags and segmented items */
-  --radius-lg: 0.5rem;         /* 8px: rounded-lg, buttons, inputs, tracks */
-  --radius-xl: 0.75rem;        /* 12px: rounded-xl, cards, panels, dialogs */
+  --radius: 0.375rem;          /* 6px: tags, pills, compact buttons */
+  --radius-lg: 0.5rem;         /* 8px: primary buttons, segmented tracks */
+  --radius-xl: 0.75rem;        /* 12px: cards, panels, modals */
   --radius-pill: 999px;
   --border-width: 1px;
   --rule-width: 2px;
 
-  /* Depth only for what floats over the page: drawers, menus, dialogs. Never on cards. */
-  --shadow-sm: 0 1px 2px rgba(20, 18, 17, 0.06);
-  --shadow-md: 0 24px 48px -12px rgba(20, 18, 17, 0.24),
-               0 8px 16px -8px rgba(20, 18, 17, 0.12);
+  /* --- elevation ------------------------------------------------------- */
+  /* Only active segments, tags/pills, and modal/confirmation dialogs lift. */
+  --shadow-tag: 0 1px 0 rgba(24, 22, 21, 0.04);
+  --shadow-segment: 0 1px 2px rgba(24, 22, 21, 0.06);
+  --shadow-dialog: 0 24px 48px -12px rgba(24, 22, 21, 0.28),
+                   0 8px 16px -8px rgba(24, 22, 21, 0.14);
 
-  /* --- controls ----------------------------------------------------------- */
-  --control-h-sm: 2rem;        /* 32px: dense toolbars */
-  --control-h: 2.5rem;         /* 40px: default */
-  --control-h-lg: 3rem;        /* 48px */
-  --target-min: 44px;          /* minimum hit area for any standalone control */
+  /* --- controls -------------------------------------------------------- */
+  --control-h-sm: 2rem;
+  --control-h: 2.5rem;
+  --control-h-lg: 3rem;
+  --target-min: 44px;
 
-  /* Focus is unmissable, matching the site's 2px blue focus outline: a paper
-   * gap and a 2px blue ring follow the control's radius. */
-  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  /* The generated ui-sdk layer still uses a box-shadow ring. */
+  --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent);
 
-  /* --- motion -------------------------------------------------------------- */
-  --dur-fast: 120ms;
+  /* --- motion ---------------------------------------------------------- */
+  --dur-fast: 150ms;
   --dur-base: 200ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Tailwind breakpoints from hardenburgh.me: h1 36 -> 48 at 640 -> 56 at 1024,
- * h2 30 -> 36 at 640. */
 @media (min-width: 640px) {
   :root {
     --text-h1: 3rem;
@@ -174,139 +150,9 @@
     --leading-tight: 1.111;
   }
 }
+
 @media (min-width: 1024px) {
   :root {
     --text-h1: 3.5rem;
   }
-}
-
-/* Dark mode follows Windows; charcoal ground, paper text, blue accent. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --ground: #141211;
-    --surface: #1C1917;
-    --raised: #26221F;
-    --hover: #24201E;
-    --well: #1C1917;
-    --selected: #2A2522;
-    --dialog: #181615;
-    --border: #2C2825;
-    --border-soft: #2C2825;
-    --border-strong: #342F2B;
-    --card-hover-border: #443E39;
-    --overlay: rgba(0, 0, 0, 0.60);
-
-    --bar: #141211;
-    --bar-translucent: rgba(20, 18, 17, 0.90);
-    --on-bar: #F5F1EB;
-    --on-bar-muted: #A89E95;
-
-    --ink: #F5F1EB;           /* 16.60 on ground, 15.54 on surface */
-    --body: #C9C0B7;          /* 10.41 on ground, 9.75 on surface */
-    --muted: #A89E95;         /* 7.11 on ground, 6.65 on surface */
-    --faint: #8A8077;         /* 4.83 on ground: supporting marks only */
-
-    --accent: #60A5FA;        /* 7.35 on ground, 6.88 on surface */
-    --accent-hover: #60A5FA;
-    --accent-fill: #2563EB;   /* white text: 5.17 */
-    --accent-fill-hover: #1D4ED8;
-    --accent-soft: rgba(96, 165, 250, 0.16);
-    --on-accent: #FFFFFF;
-
-    --contrast-bg: #F5F1EB;
-    --contrast-fg: #181615;   /* 16.03 on contrast-bg */
-
-    --positive: #A89E95;      /* 7.11 on ground, 6.65 on surface */
-    --positive-soft: #26221F;
-    --warning: #60A5FA;       /* 7.35 on ground, 6.88 on surface */
-    --warning-soft: rgba(96, 165, 250, 0.16);
-    --negative: #F5F1EB;      /* 16.60 on ground; ink text on it */
-    --negative-soft: #2A2522;
-    --on-negative: #181615;
-
-    --chart-1: #60A5FA;
-    --chart-2: #3B82F6;
-    --chart-3: #F5F1EB;
-    --chart-4: #A89E95;
-    --chart-5: #342F2B;
-    --chart-6: #2563EB;
-    --chart-7: #8A8077;
-    --chart-8: #C9C0B7;
-    --chart-grid: #2C2825;
-    --chart-axis: #8A8077;
-
-    --scrollbar-thumb: #5E5650;
-    --scrollbar-track: #1C1917;
-    --ornament: #332E2A;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 24px 48px -12px rgba(0, 0, 0, 0.55),
-                 0 8px 16px -8px rgba(0, 0, 0, 0.4);
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --ground: #141211;
-  --surface: #1C1917;
-  --raised: #26221F;
-  --hover: #24201E;
-  --well: #1C1917;
-  --selected: #2A2522;
-  --dialog: #181615;
-  --border: #2C2825;
-  --border-soft: #2C2825;
-  --border-strong: #342F2B;
-  --card-hover-border: #443E39;
-  --overlay: rgba(0, 0, 0, 0.60);
-
-  --bar: #141211;
-  --bar-translucent: rgba(20, 18, 17, 0.90);
-  --on-bar: #F5F1EB;
-  --on-bar-muted: #A89E95;
-
-  --ink: #F5F1EB;
-  --body: #C9C0B7;
-  --muted: #A89E95;
-  --faint: #8A8077;
-
-  --accent: #60A5FA;
-  --accent-hover: #60A5FA;
-  --accent-fill: #2563EB;
-  --accent-fill-hover: #1D4ED8;
-  --accent-soft: rgba(96, 165, 250, 0.16);
-  --on-accent: #FFFFFF;
-
-  --contrast-bg: #F5F1EB;
-  --contrast-fg: #181615;
-
-  --positive: #A89E95;
-  --positive-soft: #26221F;
-  --warning: #60A5FA;
-  --warning-soft: rgba(96, 165, 250, 0.16);
-  --negative: #F5F1EB;
-  --negative-soft: #2A2522;
-  --on-negative: #181615;
-
-  --chart-1: #60A5FA;
-  --chart-2: #3B82F6;
-  --chart-3: #F5F1EB;
-  --chart-4: #A89E95;
-  --chart-5: #342F2B;
-  --chart-6: #2563EB;
-  --chart-7: #8A8077;
-  --chart-8: #C9C0B7;
-  --chart-grid: #2C2825;
-  --chart-axis: #8A8077;
-
-  --scrollbar-thumb: #5E5650;
-  --scrollbar-track: #1C1917;
-  --ornament: #332E2A;
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 24px 48px -12px rgba(0, 0, 0, 0.55),
-               0 8px 16px -8px rgba(0, 0, 0, 0.4);
 }

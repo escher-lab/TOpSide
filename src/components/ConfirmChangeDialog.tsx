@@ -59,7 +59,7 @@ export function ConfirmChangeDialog({
             <footer>
               <AlertDialogClose className="btn">Cancel</AlertDialogClose>
               <AlertDialogClose
-                className="btn btn-primary"
+                className="btn btn-contrast"
                 value="confirm"
                 data-agent-confirm="Writes these values to the Windows registry on this PC"
                 action={() => onConfirm()}

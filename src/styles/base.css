@@ -1,13 +1,8 @@
-/* hardenburgh.me design system — base layer and components (second edition, 2026-12-19).
+/* TOpSide design system - base layer and components
  * Requires tokens.css to be loaded first.
  *
- * Three ideas run through it, matching the reference site:
- *  - Figure and ground: ink on cool paper, translucent header chrome, and one
- *    blue accent for action, selection and focus. Nothing decorative borrows it.
- *  - Rounded cards over a quiet page: hairline borders, rounded-xl panels, and
- *    shadows only on things that float above the page.
- *  - Data first: figures and metadata in mono with tabular numerals, labels in
- *    DM Sans, headings in Plus Jakarta Sans.
+ * Warm editorial, light only: warm paper, ink and one restrained blue accent,
+ * hairline borders instead of heavy shadows, and rounded cards over a quiet page.
  */
 
 *,
@@ -16,14 +11,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Cool scrollbars; inherited by the pane and every table that scrolls. */
+  /* Warm neutral scrollbars; inherited by the pane and every table that scrolls. */
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 body {
   margin: 0;
-  background: var(--ground);
-  color: var(--ink);
+  background: var(--bg-page);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
@@ -46,7 +41,7 @@ h4 { font-size: var(--text-base); }
 
 p { margin: 0 0 var(--space-4); max-width: var(--measure); text-wrap: pretty; }
 
-a { color: var(--accent); text-underline-offset: 0.15em; }
+a { color: var(--accent); text-underline-offset: 4px; }
 a:hover { color: var(--accent-hover); }
 
 /* Technical detail keeps tabular figures, so a build number or a path does not shift the
@@ -72,6 +67,7 @@ code, kbd, samp, pre, time {
   /* The outline follows the control's own corner, so a rounded button or a tag
    * keeps its radius while focused, and forced colours keep a native outline. */
 }
+a:not(.btn):focus-visible { outline-offset: 4px; }
 
 .sr-only {
   position: absolute;
@@ -90,10 +86,10 @@ code, kbd, samp, pre, time {
   left: var(--space-3);
   z-index: 40;
   padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid var(--accent-fill);
+  border: var(--border-width) solid var(--accent);
   border-radius: var(--radius);
-  background: var(--accent-fill);
-  color: var(--on-accent);
+  background: var(--accent);
+  color: var(--white);
   font-size: var(--text-sm);
   font-weight: var(--weight-strong);
   text-decoration: none;
@@ -116,15 +112,15 @@ code, kbd, samp, pre, time {
 
 /* --- text roles ---------------------------------------------------------- */
 
-.muted { color: var(--muted); }
-.pos { color: var(--positive); }
-.neg { color: var(--negative); }
+.muted { color: var(--text-muted); }
+.pos { color: var(--status-positive); }
+.neg { color: var(--status-negative); }
 
 /* A label names what's under it, in sentence case: no tracked capitals. */
 .label {
   font-size: var(--text-sm);
   font-weight: var(--weight-strong);
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 /* --- page header --------------------------------------------------------- */
@@ -137,7 +133,7 @@ code, kbd, samp, pre, time {
   gap: var(--space-3) var(--space-6);
   margin-bottom: var(--space-6);
 }
-.page-head p { margin: var(--space-2) 0 0; color: var(--body); }
+.page-head p { margin: var(--space-2) 0 0; color: var(--text-body); }
 
 /* A group of tiles or rows under its name, with a count or note beside it. */
 .group-head { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-8) 0 var(--space-3); }
@@ -153,53 +149,66 @@ code, kbd, samp, pre, time {
   gap: var(--space-2);
   min-height: var(--control-h);
   padding: 0 var(--space-4);
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-ui);
   text-decoration: none;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
 
-.btn:hover { background: var(--hover); color: var(--ink); }
+.btn:hover { background: var(--bg-surface-hover); border-color: var(--border-hover); color: var(--text-primary); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 
 .btn-primary {
-  background: var(--accent-fill);
-  border-color: var(--accent-fill);
-  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+  font-weight: var(--weight-strong);
 }
-.btn-primary:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--white); }
+
+/* The high-contrast confirmation action: ink fill with paper text. */
+.btn-contrast {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-page);
+  font-weight: var(--weight-strong);
+}
+.btn-contrast:hover { background: var(--text-primary-hover); border-color: var(--text-primary-hover); color: var(--bg-page); }
 
 .btn-ghost { background: transparent; border-color: transparent; }
-.btn-ghost:hover { background: var(--hover); }
+.btn-ghost:hover { background: var(--bg-surface); border-color: transparent; }
 
-.btn-danger { color: var(--negative); border-color: var(--negative); }
-.btn-danger:hover { background: var(--negative-soft); color: var(--negative); }
+.btn-danger { color: var(--text-primary); border-color: var(--text-primary); }
+.btn-danger:hover { background: var(--bg-surface); color: var(--text-primary); }
 
-/* Small utility buttons, like the site's chip buttons: rounded-md on a well. */
+/* Compact utility buttons: 6px radius, 12px medium on the warm stone surface. */
 .btn-sm {
   min-height: var(--control-h-sm);
   padding: 0 var(--space-3);
-  border-color: var(--border);
+  border-color: var(--border-default);
   border-radius: var(--radius);
-  background: var(--well);
+  background: var(--bg-surface);
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
   line-height: var(--leading-caption);
 }
-.btn-sm:hover { background: var(--raised); }
-.btn-primary.btn-sm { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
-.btn-primary.btn-sm:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
+.btn-sm:hover { background: var(--bg-surface-hover); border-color: var(--border-hover); }
+.btn-primary.btn-sm { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: var(--weight-strong); }
+.btn-primary.btn-sm:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-contrast.btn-sm { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-page); font-weight: var(--weight-strong); }
+.btn-contrast.btn-sm:hover { background: var(--text-primary-hover); border-color: var(--text-primary-hover); color: var(--bg-page); }
 .btn-ghost.btn-sm { background: transparent; border-color: transparent; }
-.btn-ghost.btn-sm:hover { background: var(--hover); }
+.btn-ghost.btn-sm:hover { background: var(--bg-surface); border-color: transparent; }
 
 .btn-lg { min-height: var(--control-h-lg); padding: 0 var(--space-5); }
 
@@ -209,9 +218,9 @@ code, kbd, samp, pre, time {
 /* --- form controls --------------------------------------------------------- */
 
 .field { display: grid; gap: var(--space-1); align-content: start; } /* a field beside a taller one keeps its control under its label */
-.field > label { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--ink); }
-.field-hint { font-size: var(--text-sm); color: var(--muted); }
-.field-error { font-size: var(--text-sm); color: var(--negative); }
+.field > label { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--text-primary); }
+.field-hint { font-size: var(--text-sm); color: var(--text-muted); }
+.field-error { font-size: var(--text-sm); color: var(--status-negative); }
 
 input[type="text"], input[type="search"], input[type="email"], input[type="number"],
 input[type="date"], input[type="password"], input[type="url"], select, textarea {
@@ -219,25 +228,24 @@ input[type="date"], input[type="password"], input[type="url"], select, textarea 
   padding: 0 var(--space-3);
   border: var(--border-width) solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--bg-page);
+  color: var(--text-primary);
   font: inherit;
 }
 
 textarea { padding: var(--space-2) var(--space-3); line-height: var(--leading-normal); }
-input::placeholder, textarea::placeholder { color: var(--faint); }
-input:disabled, select:disabled, textarea:disabled { background: var(--well); color: var(--muted); }
+input::placeholder, textarea::placeholder { color: var(--text-separator); }
+input:disabled, select:disabled, textarea:disabled { background: var(--bg-surface); color: var(--text-muted); }
 
-/* The site's segmented control: a rounded-lg well holding rounded-md pills; the chosen one
- * is a raised paper pill. Mark it with aria-pressed (buttons) or aria-checked (radios). */
+/* Segmented control: an 8px stone track with 4px padding and a 6px raised paper pill. */
 .segmented {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-1);
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-lg);
-  background: var(--well);
+  background: var(--bg-surface);
 }
 .segmented > * {
   display: inline-flex;
@@ -247,7 +255,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   border: 0;
   border-radius: var(--radius);
   background: none;
-  color: var(--muted);
+  color: var(--text-muted);
   font: inherit;
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
@@ -257,29 +265,29 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.segmented > :hover { color: var(--ink); }
+.segmented > :hover { color: var(--text-primary); }
 .segmented > [aria-pressed="true"],
 .segmented > [aria-checked="true"],
 .segmented > [aria-current="page"] {
-  background: var(--selected);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-segment);
 }
 .segmented > :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* What a page shows, set in one strip above it: a rounded-xl panel with a quiet well. */
+/* Callout / featured strip on the warm stone surface. */
 .control-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-surface);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
 }
 .control-strip .grow { flex: 1; }
-.control-strip .label { font-weight: var(--weight-normal); color: var(--muted); }
+.control-strip .label { font-weight: var(--weight-normal); color: var(--text-muted); }
 
 /* --- tabs ---------------------------------------------------------------------- */
 
@@ -288,7 +296,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   display: flex;
   align-items: stretch;
   gap: var(--space-6);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
 .tabs-line > a,
 .tabs-line > button {
@@ -299,7 +307,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
+  color: var(--text-muted);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -308,9 +316,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.tabs-line > :hover { color: var(--ink); }
+.tabs-line > :hover { color: var(--text-primary); }
+.tabs-line > :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tabs-line > [aria-current="page"],
-.tabs-line > [aria-selected="true"] { color: var(--ink); font-weight: var(--weight-medium); }
+.tabs-line > [aria-selected="true"] { color: var(--text-primary); font-weight: var(--weight-medium); }
 .tabs-line > [aria-current="page"]::after,
 .tabs-line > [aria-selected="true"]::after {
   content: "";
@@ -322,23 +331,26 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
 
 /* --- containers ------------------------------------------------------------ */
 
-/* Rounded-xl cards with a hairline edge and no shadow on the page, as on the site. */
+/* Standard cards sit on the paper page with a hairline edge and no shadow. */
 .card {
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-page);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
+  transition: border-color var(--dur-base) var(--ease-out);
 }
+.card:hover { border-color: var(--border-hover); }
 
+/* Featured / callout panels use the warm stone surface. */
 .panel {
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
+  background: var(--bg-surface);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-xl);
   padding: var(--space-6);
 }
 
 .panel > h2, .panel > h3 { margin-bottom: var(--space-1); }
-.panel > .sub { margin: 0 0 var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+.panel > .sub { margin: 0 0 var(--space-5); color: var(--text-muted); font-size: var(--text-sm); }
 
 /* --- figures: tiles that share their lines ---------------------------------- */
 
@@ -350,7 +362,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   padding: 0 var(--border-width) var(--border-width) 0;
 }
-.tiles > * { border: var(--border-width) solid var(--border-soft); margin: 0 calc(-1 * var(--border-width)) calc(-1 * var(--border-width)) 0; }
+.tiles > * { border: var(--border-width) solid var(--border-subtle); margin: 0 calc(-1 * var(--border-width)) calc(-1 * var(--border-width)) 0; }
 
 .tile {
   display: grid;
@@ -359,11 +371,11 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   min-width: 0;
   padding: var(--space-5);
   background: transparent;
-  color: var(--ink);
+  color: var(--text-primary);
   text-decoration: none;
 }
 .tile .label {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-normal);
 }
@@ -375,14 +387,14 @@ input:disabled, select:disabled, textarea:disabled { background: var(--well); co
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
 }
-.tile .sub { color: var(--muted); font-size: var(--text-sm); }
+.tile .sub { color: var(--text-muted); font-size: var(--text-sm); }
 .tile .spark { display: block; margin-top: var(--space-2); color: var(--accent); }
 a.tile { transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
-a.tile:hover { background: var(--hover); color: var(--ink); }
+a.tile:hover { background: var(--bg-surface); color: var(--text-primary); }
 a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* A thin bar for progress through something (a drive filling up). */
-.meter { height: 6px; margin-top: var(--space-3); background: var(--well); border-radius: var(--radius-pill); overflow: hidden; }
+.meter { height: 6px; margin-top: var(--space-3); background: var(--bg-surface); border-radius: var(--radius-pill); overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
 
 /* --- dense data table -------------------------------------------------------- */
@@ -393,25 +405,25 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--surface);
+  background: var(--bg-surface);
   text-align: left;
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--muted);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  color: var(--text-muted);
+  border-bottom: var(--border-width) solid var(--border-default);
   white-space: nowrap;
 }
 .table th.num { text-align: right; }
 
 .table td {
   padding: var(--space-3) var(--space-4);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  border-bottom: var(--border-width) solid var(--border-subtle);
   vertical-align: middle;
 }
 .table tbody tr:last-child td { border-bottom: 0; }
 
-.table tbody tr:hover td { background: var(--hover); }
+.table tbody tr:hover td { background: var(--bg-surface); }
 .table tbody tr[aria-selected="true"] td { background: var(--accent-soft); }
 .table tr.total td { font-weight: var(--weight-strong); border-top: var(--border-width) solid var(--border-strong); }
 
@@ -421,40 +433,48 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
 
 /* --- pills and status --------------------------------------------------------- */
 
-/* Small metadata tags follow the site's rounded-md chips. */
+/* Metadata tags: transparent, hairline-bordered, 6px radius, 12px medium. */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   padding: 0.125rem var(--space-2);
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius);
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
   line-height: var(--leading-caption);
-  color: var(--body);
-  background: var(--well);
+  color: var(--text-body);
+  background: transparent;
+  box-shadow: var(--shadow-tag);
   white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
+a.pill:hover, button.pill:hover { border-color: var(--accent-border-hover); transform: translateY(-1px); }
 
 /* Status ALWAYS carries an icon and a word. The palette has no red or green:
  * quiet ink for safe, blue for attention, filled ink for the riskiest. Never a bare dot. */
 .status { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
-.status-positive { color: var(--positive); }
-.status-negative { color: var(--negative); }
-.status-warning  { color: var(--warning); }
+.status-positive { color: var(--status-positive); }
+.status-negative { color: var(--status-negative); }
+.status-warning  { color: var(--status-warning); }
 
 .banner {
   display: flex;
+  align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
 }
-.banner-negative { background: var(--negative-soft); border-color: var(--border-strong); color: var(--ink); }
-.banner-warning  { background: var(--warning-soft);  border-color: var(--border); color: var(--ink); }
-.banner-positive { background: var(--positive-soft); border-color: var(--border); color: var(--ink); }
+.banner > div { flex: 1; min-width: 0; }
+.banner p { margin: var(--space-1) 0 0; font-size: inherit; }
+.banner strong { font-weight: var(--weight-strong); }
+.banner .btn { flex: none; }
 
 /* --- app shell ------------------------------------------------------------------ */
 
@@ -462,8 +482,11 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
  * minimum, a long list grows the page instead, and anything that scrolls itself (a virtual list) never engages. */
 .app { display: flex; flex-direction: column; height: 100vh; }
 
-/* The sticky translucent header, as on hardenburgh.me: page tone over blur, hairline edge. */
+/* The sticky translucent header: 90% paper tone over a light blur, hairline edge. */
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: var(--space-5);
@@ -471,8 +494,8 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   min-height: 3.5rem;
   padding: 0 max(var(--space-8), calc((100% - var(--content-max)) / 2));
   background: var(--bar-translucent);
-  color: var(--on-bar);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  color: var(--text-primary);
+  border-bottom: var(--border-width) solid var(--border-subtle);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -484,17 +507,19 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   width: 18rem;
   overflow-y: auto;
   padding: 0 0 var(--space-6);
-  background: var(--surface);
-  border-right: var(--border-width) solid var(--border);
+  background: var(--bar-translucent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-right: var(--border-width) solid var(--border-subtle);
 }
 
 /* The head of a sidebar: the section's name and a line about it. */
-.sidebar-head { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: var(--border-width) solid var(--border-soft); margin-bottom: var(--space-2); }
+.sidebar-head { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: var(--border-width) solid var(--border-subtle); margin-bottom: var(--space-2); }
 .sidebar-head h2 { font-size: var(--text-xl); line-height: var(--leading-snug); }
-.sidebar-head p { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--muted); }
-.sidebar h3 { margin: var(--space-4) var(--space-5) var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+.sidebar-head p { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.sidebar h3 { margin: var(--space-4) var(--space-5) var(--space-2); font-size: var(--text-sm); color: var(--text-muted); }
 
-/* A list to choose from in a sidebar; the chosen one is marked in the accent. */
+/* Sidebar navigation: muted until hovered, current gets primary text and a 2px blue indicator. */
 .nav-item {
   display: flex;
   align-items: center;
@@ -502,17 +527,20 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   gap: var(--space-3);
   min-height: var(--target-min);
   padding: 0 var(--space-5);
-  border-left: 3px solid transparent;
-  color: var(--ink);
+  border-left: 2px solid transparent;
+  color: var(--text-muted);
   text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.nav-item:hover { background: var(--hover); color: var(--ink); }
+.nav-item:hover { background: var(--bg-surface); color: var(--text-primary); }
+.nav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .nav-item[aria-current="page"], .nav-item[aria-current="true"] {
-  background: var(--accent-soft);
+  background: transparent;
   border-left-color: var(--accent);
-  font-weight: var(--weight-strong);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
 }
-.nav-item .num, .nav-item .muted { color: var(--muted); font-weight: var(--weight-normal); }
+.nav-item .num, .nav-item .muted { color: var(--text-muted); font-weight: var(--weight-normal); }
 
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
@@ -523,8 +551,10 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   align-items: center;
   flex: none;
   padding: var(--space-3) var(--space-4);
-  background: var(--bar);
-  border-bottom: var(--border-width) solid var(--border-soft);
+  background: var(--bar-translucent);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 /* --- drawer ----------------------------------------------------------------------- */
@@ -535,7 +565,9 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   z-index: 20;
   display: flex;
   justify-content: flex-end;
-  background: var(--overlay);
+  background: var(--modal-backdrop);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 .drawer {
@@ -544,9 +576,9 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   width: 30rem;
   max-width: 92vw;
   height: 100%;
-  background: var(--dialog);
-  border-left: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-md);
+  background: var(--bg-page);
+  border-left: var(--border-width) solid var(--border-default);
+  box-shadow: var(--shadow-dialog);
 }
 
 .drawer > header,
@@ -557,8 +589,8 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   gap: var(--space-2);
   padding: var(--space-4) var(--space-5);
 }
-.drawer > header { justify-content: space-between; border-bottom: var(--border-width) solid var(--border-soft); }
-.drawer > footer { border-top: var(--border-width) solid var(--border-soft); }
+.drawer > header { justify-content: space-between; border-bottom: var(--border-width) solid var(--border-subtle); }
+.drawer > footer { border-top: var(--border-width) solid var(--border-subtle); }
 
 .drawer > .body {
   flex: 1;
@@ -577,9 +609,9 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
   justify-items: center;
   padding: var(--space-12) var(--space-5);
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
-.empty h3 { color: var(--ink); }
+.empty h3 { color: var(--text-primary); }
 
 /* Tumbling blocks: an old geometric pattern of cubes that tile the plane, the system's one
  * ornament, drawn in hairline at low strength. Only where a page has nothing to show yet,
@@ -598,7 +630,7 @@ a.tile:hover .label { text-decoration: underline; text-underline-offset: 0.2em; 
 }
 
 @media (forced-colors: active) {
-  /* The OS replaces the cool palette with system colours. Keep the things that relied on
+  /* The OS replaces the warm palette with system colours. Keep the things that relied on
    * author colour working: focus, the header boundary and the meter's fill. The important
    * wins over any component's layered ring so focus is never invisible. */
   :focus-visible {
